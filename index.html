@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>try{if(localStorage.getItem("hayella.lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F1EB">
+  <style>img{max-width:100%;height:auto}.logo img{height:74px;width:auto;max-width:74px}.hero-brand{display:block;width:min(320px,78%);height:auto}</style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Hayella">
+  <link rel="apple-touch-icon" href="assets/photos/LOGO.jpg">
+  <title>HAYELLA — أزياء تُختار بعناية</title>
+  <meta name="description" content="هايلا أزياء مختارة بعناية. قطع تستحق أن تُكتشف من جديد، بمقاس وحالة واضحين.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <main id="content">
+    <noscript><p class="notice container">الموقع محتاج تشغيل الجافاسكربت عشان يعرض القطع.</p></noscript>
+    <section class="hero">
+      <div>
+        <img class="hero-brand" src="assets/photos/LOGO.jpg" width="320" height="320" alt="Hayella" data-i18n-alt="brandAlt">
+        <p class="eyebrow latin" data-i18n="tagline">حكاية جديدة لكل قطعة.</p>
+        <h1 data-i18n="heroTitle">كل قطعة حلوة تستحق فرصة تانية.</h1>
+        <p class="lede" data-i18n="heroLede">في هايلا، الأناقة مش مربوطة بإن القطعة جديدة. مربوطة بتميزها وجودتها. بنختار بعناية، من وصل حديثاً للفينتج والبريلوفد.</p>
+        <div class="hero-actions">
+          <a class="btn" href="shop.html" data-i18n="shopCta">تصفح المجموعة</a>
+          <a class="btn light" href="sell.html" data-i18n="sellCta">بيع قطعة</a>
+        </div>
+        <ul class="trust">
+          <li data-i18n="trust1">صورة للقطعة نفسها</li>
+          <li data-i18n="trust2">المقاس والحالة قبل السعر</li>
+          <li id="home-count">قطع متاحة الآن</li>
+        </ul>
+      </div>
+      <figure class="hero-fig">
+        <img src="assets/photos/hero.jpg" alt="ملابس فاتحة معلقة على علاقات خشب" fetchpriority="high">
+        <figcaption data-i18n="heroCap">مجموعة هادية · قطن، صوف، وألوان الأرض</figcaption>
+      </figure>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span data-i18n="mq1">وصل حديثاً</span><span data-i18n="mq2">فينتج</span><span data-i18n="mq3">بريلوفد</span><span data-i18n="mq4">شنط وإكسسوارات</span><span data-i18n="mq5">بيع قطعة</span>
+        </div>
+        <div class="marquee-group">
+          <span data-i18n="mq1">وصل حديثاً</span><span data-i18n="mq2">فينتج</span><span data-i18n="mq3">بريلوفد</span><span data-i18n="mq4">شنط وإكسسوارات</span><span data-i18n="mq5">بيع قطعة</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wide">
+        <div class="section-head">
+          <p class="eyebrow latin" data-i18n="editsKicker">المجموعات</p>
+          <h2 data-i18n="editsTitle">ثلاث مجموعات، وذوق واحد.</h2>
+        </div>
+        <div class="collections">
+          <a class="col-card" href="shop.html?collection=new">
+            <img src="assets/photos/satin.jpg" alt="بلوزة بيضاء مطرزة">
+            <div><span data-i18n="colNewMark">جديد</span><strong data-i18n="colNew">وصل حديثاً</strong><p data-i18n="colNewText">وصلت جديد، وبتزوّد الخزانة بتفصيلة مختلفة.</p></div>
+          </a>
+          <a class="col-card" href="shop.html?collection=vintage">
+            <img src="assets/photos/coat.jpg" alt="معطف صوف كراميل">
+            <div><span data-i18n="colVintageMark">كلاسيك</span><strong data-i18n="colVintage">فينتج</strong><p data-i18n="colVintageText">قطع بطابع خالد. بتعمل أسلوبها، مش بتجري ورا الموضة.</p></div>
+          </a>
+          <a class="col-card" href="shop.html?collection=preloved">
+            <img src="assets/photos/denim.jpg" alt="جينز على علاقات">
+            <div><span data-i18n="colPrelovedMark">مستعمل</span><strong data-i18n="colPreloved">بريلوفد</strong><p data-i18n="colPrelovedText">قطع سبق اقتناؤها. اخترناها لجودتها وحالتها، عشان تكمل حكاية جديدة.</p></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="featured-section" style="padding-top:0">
+      <div class="wide">
+        <div class="section-head">
+          <p class="eyebrow latin" data-i18n="weekKicker">مختارات الأسبوع</p>
+          <h2 data-i18n="weekTitle">مختارات هايلا</h2>
+          <p data-i18n="weekText">قطع اخترناها بعناية. صور حقيقية، وتفاصيل واضحة.</p>
+        </div>
+        <div id="featured" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wide split">
+        <figure><img src="assets/photos/about.jpg" alt="ملابس محايدة على علاقات داخل المحل"></figure>
+        <div>
+          <p class="eyebrow" data-i18n="ownKicker">الاختيار</p>
+          <h2 data-i18n="ownTitle">الاختيار هو اللي بيعمل الفرق.</h2>
+          <p data-i18n="ownText">كل قطعة بتعدي على مراجعة قبل ما تتعرض. بنوضح حالتها ومقاسها، والصور للقطعة نفسها. مش بنعرض كل حاجة. بنختار اللي يستاهل يبقى في المجموعة.</p>
+          <a class="text-link" href="shop.html" data-i18n="ownLink">ادخل المتجر</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wide split flip">
+        <figure><img src="assets/photos/hero.jpg" alt="مجموعة ملابس مختارة بعناية"></figure>
+        <div>
+          <p class="eyebrow" data-i18n="consKicker">بيع بالعمولة</p>
+          <h2 data-i18n="consTitle">عندك قطعة تستاهل حكاية جديدة؟</h2>
+          <p data-i18n="consText">ابعت التفاصيل والصور. لو ناسبت المعيار، بنتفق على السعر والعمولة قبل النشر، والقطعة بتيجي لهايلا الأول.</p>
+          <a class="text-link" href="sell.html" data-i18n="consLink">اعرض قطعة</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="more-section" style="padding-top:0">
+      <div class="wide">
+        <div class="section-head">
+          <p class="eyebrow latin" data-i18n="moreKicker">شنط وإكسسوارات</p>
+          <h2 data-i18n="moreTitle">التفاصيل الصغيرة بتكمل الإطلالة.</h2>
+          <p data-i18n="moreText">شنط، أحذية، وإكسسوارات. كلها بنفس ذوق هايلا.</p>
+        </div>
+        <div id="more" class="grid"></div>
+        <p class="more-links" id="more-links"></p>
+      </div>
+    </section>
+
+    <section class="section process" style="padding-top:0">
+      <div class="wide">
+        <div class="section-head">
+          <p class="eyebrow latin" data-i18n="howKicker">طريقة الطلب</p>
+          <h2 data-i18n="howTitle">ثلاث خطوات، واضحة.</h2>
+        </div>
+        <ol>
+          <li><span>01</span><h3 data-i18n="s1t">اختار</h3><p data-i18n="s1p">تصفح المجموعات، واختار القطعة المناسبة.</p></li>
+          <li><span>02</span><h3 data-i18n="s2t">شوف التفاصيل</h3><p data-i18n="s2p">راجع المقاس والحالة والصور والسعر قبل الطلب.</p></li>
+          <li><span>03</span><h3 data-i18n="s3t">كمّل الطلب</h3><p data-i18n="s3p">حوّل المبلغ على رقم هايلا بإنستا باي أو فودافون كاش، وارفع إيصال الدفع.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <p class="eyebrow latin" data-i18n="bandKicker">بيع مع هايلا</p>
+      <h2 data-i18n="bandTitle">كل قطعة تستاهل اختيار كويس.</h2>
+      <p data-i18n="bandText">لو عندك ملابس أو شنط أو أحذية بحالة كويسة، اعرضها عن طريق هايلا. بنراجعها، بنتفق على السعر والعمولة، وبعد الموافقة بنعرضها.</p>
+      <a class="btn" href="sell.html" data-i18n="sellCta">بيع قطعة</a>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/home.js"></script>
+</body>
+</html>

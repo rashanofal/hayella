@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>try{if(localStorage.getItem("hayella.lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F1EB">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/photos/LOGO.jpg">
+  <title>السلة — HAYELLA</title>
+  <meta name="description" content="راجع القطع وحوّل المبلغ وارفع إيصال الدفع. هايلا لا تجمع بيانات بطاقات.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="cart">
+  <div id="site-header"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <main id="content" class="wide">
+    <header class="page-head">
+      <p class="eyebrow latin" data-i18n="navCart">السلة</p>
+      <h1 data-i18n="cartTitle">السلة</h1>
+      <p data-i18n="cartLede">كل قطعة هنا واحدة. حوّل المبلغ على رقم هايلا بإنستا باي أو فودافون كاش، وبعدين ارفع إيصال الدفع.</p>
+    </header>
+    <div id="cart-app"></div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/cart.js"></script>
+</body>
+</html>

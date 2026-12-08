@@ -1,0 +1,47 @@
+{
+  "payNumber": "01014298200",
+  "whatsapp": "01014298200",
+  "shipping": {
+    "القاهرة": 75,
+    "الجيزة": 75,
+    "الإسكندرية": 100,
+    "الدقهلية": 100,
+    "الشرقية": 100,
+    "الغربية": 100,
+    "أخرى": 100
+  },
+  "categories": [
+    {
+      "id": "clothes",
+      "ar": "ملابس",
+      "en": "Clothes",
+      "leadAr": "ملابس مختارة، كل واحدة بمقاس وحالة.",
+      "leadEn": "Clothes, each with size and condition.",
+      "hidden": false
+    },
+    {
+      "id": "bags",
+      "ar": "شنط",
+      "en": "Bags",
+      "leadAr": "شنط مختارة بنفس المعيار.",
+      "leadEn": "Bags chosen to the same standard.",
+      "hidden": false
+    },
+    {
+      "id": "shoes",
+      "ar": "أحذية",
+      "en": "Shoes",
+      "leadAr": "أحذية بحالتها ومقاسها مكتوبين.",
+      "leadEn": "Shoes with condition and size written down.",
+      "hidden": false
+    },
+    {
+      "id": "accessories",
+      "ar": "إكسسوارات",
+      "en": "Accessories",
+      "leadAr": "قطع صغيرة تكمل اللبس.",
+      "leadEn": "Small pieces that finish an outfit.",
+      "hidden": false
+    }
+  ]
+}

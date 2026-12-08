@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>try{if(localStorage.getItem("hayella.lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F1EB">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/photos/LOGO.jpg">
+  <title>بيع قطعة — HAYELLA</title>
+  <meta name="description" content="بيع قطعة مع هايلا بالعمولة. كل قطعة بتتراجع قبل النشر، والعمولة بين 20 و30 بالمئة.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="sell">
+  <div id="site-header"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <main id="content" class="wide">
+    <header class="page-head">
+      <p class="eyebrow latin" data-i18n="sellKicker">بيع بالعمولة</p>
+      <h1 data-i18n="sellTitle">بيع قطعة مع هايلا.</h1>
+      <p data-i18n="sellLede">مش كل قطعة بتنزل. بنختار اللي يناسب العلامة، وبنكتب حالتها، وبنعرضها باسم هايلا. السعر النهائي والعمولة بيتفقوا قبل النشر.</p>
+    </header>
+
+    <section class="section steps" style="padding-top:0">
+      <article><span>01</span><h2 data-i18n="sell1t">ابعت البيانات</h2><p data-i18n="sell1p">الاسم، الموبايل، ووصف القطعة. الصور بتتبعت على واتساب بعد كده.</p></article>
+      <article><span>02</span><h2 data-i18n="sell2t">نراجع ونوافق</h2><p data-i18n="sell2p">لو القطعة مناسبة، بنتفق على السعر والعمولة. لو لأ، بنعتذر بوضوح.</p></article>
+      <article><span>03</span><h2 data-i18n="sell3t">نستلم ونبيع</h2><p data-i18n="sell3p">التسليم أو الشحن حسب الاتفاق. بعد البيع، النصيب يتحول خارج الموقع.</p></article>
+      <article><span>04</span><h2 data-i18n="sell4t">العمولة</h2><p data-i18n="sell4p">بين 20% و30% من سعر البيع النهائي. مثال: قطعة بـ 1000 جنيه وعمولة 25%، نصيبك 750.</p></article>
+    </section>
+
+    <section class="accept section" style="padding-top:0">
+      <article>
+        <h2 data-i18n="accept">بنستقبل</h2>
+        <ul>
+          <li data-i18n="accept1">ملابس نظيفة ومتغسلة</li>
+          <li data-i18n="accept2">حالة جيدة أو أحسن</li>
+          <li data-i18n="accept3">مقاس معروف</li>
+          <li data-i18n="accept4">شنط وأحذية وإكسسوارات بحالة واضحة</li>
+        </ul>
+      </article>
+      <article>
+        <h2 data-i18n="decline">مش بنستقبل</h2>
+        <ul>
+          <li data-i18n="decline1">ملابس داخلية مستعملة</li>
+          <li data-i18n="decline2">قطع ممزقة أو مش نظيفة</li>
+          <li data-i18n="decline3">قطع من غير ما نقدر نوصف حالتها بصدق</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="sell-form-wrap" class="panel" style="margin-bottom:3rem">
+      <h2 data-i18n="pieceData">بيانات القطعة</h2>
+      <p class="form-error" id="sell-error" hidden></p>
+      <form id="sell-form">
+        <div class="form-grid">
+          <label class="field"><span data-i18n="yourName">اسمك</span><input name="name" required maxlength="80" autocomplete="name"></label>
+          <label class="field"><span data-i18n="phone">الموبايل</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></label>
+          <label class="field"><span data-i18n="city">المحافظة</span>
+            <select name="city" id="sell-city" required>
+              <option value="" data-i18n="choose">اختار</option>
+              <option value="القاهرة" data-i18n="cityCai">القاهرة</option>
+              <option value="الجيزة" data-i18n="cityGiz">الجيزة</option>
+              <option value="الإسكندرية" data-i18n="cityAlx">الإسكندرية</option>
+              <option value="الدقهلية" data-i18n="cityDak">الدقهلية</option>
+              <option value="الشرقية" data-i18n="cityShr">الشرقية</option>
+              <option value="الغربية" data-i18n="cityGhr">الغربية</option>
+              <option value="أخرى" data-i18n="cityOther">أخرى</option>
+            </select>
+          </label>
+          <label class="field" id="sell-city-other-wrap" hidden><span data-i18n="cityName">اسم المحافظة</span><input name="cityOther" id="sell-city-other"></label>
+          <label class="field"><span data-i18n="igOpt">إنستغرام (اختياري)</span><input name="instagram" maxlength="40" placeholder="@"></label>
+          <label class="field"><span data-i18n="pieceName">اسم القطعة</span><input name="title" required maxlength="120"></label>
+          <label class="field"><span data-i18n="kind">النوع</span>
+            <select name="category">
+              <option value="clothes" data-i18n="clothes">ملابس</option>
+              <option value="bags" data-i18n="bagsName">شنط</option>
+              <option value="shoes" data-i18n="shoesName">أحذية</option>
+              <option value="accessories" data-i18n="accessoriesName">إكسسوارات</option>
+            </select>
+          </label>
+          <p class="hint span-2 measure-guide" id="measure-guide"></p>
+          <label class="field"><span data-i18n="size">المقاس</span><input name="size" required maxlength="24" data-i18n-placeholder="sizePh" placeholder="M أو 38"></label>
+          <label class="field" id="len-wrap" data-need="1"><span data-i18n="lenCm">الطول سم</span><input name="length" inputmode="decimal" maxlength="6"></label>
+          <label class="field" id="chest-wrap" data-need="1"><span data-i18n="chestCm">الصدر سم</span><input name="chest" inputmode="decimal" maxlength="6"></label>
+          <label class="field" id="waist-wrap" data-need="1"><span data-i18n="waistCm">الخصر سم</span><input name="waist" inputmode="decimal" maxlength="6"></label>
+          <label class="field" id="shoulder-wrap" data-need="1"><span data-i18n="shoulderCm">الكتف سم</span><input name="shoulder" inputmode="decimal" maxlength="6"></label>
+          <label class="field" id="width-wrap" hidden><span data-i18n="widthCm">العرض سم</span><input name="width" inputmode="decimal" maxlength="6"></label>
+          <label class="field"><span data-i18n="condition">الحالة</span>
+            <select name="condition">
+              <option value="ممتازة" data-i18n="condExcellent">ممتازة</option>
+              <option value="جيدة جداً" data-i18n="condGreat">جيدة جداً</option>
+              <option value="جيدة" data-i18n="condGood">جيدة</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="suggestPrice">السعر المقترح</span><input name="price" type="number" min="1" step="1" data-i18n-placeholder="optional" placeholder="اختياري"></label>
+          <label class="field"><span data-i18n="washed">القطعة متغسلة؟</span>
+            <select name="washed" required>
+              <option value="" data-i18n="choose">اختار</option>
+              <option value="نعم" data-i18n="washedYes">نعم، متغسلة</option>
+              <option value="لا" data-i18n="washedNo">لا</option>
+            </select>
+          </label>
+          <label class="field span-2"><span data-i18n="where">إزاي توصلها لهايلا؟</span>
+            <select name="handover" required>
+              <option value="" data-i18n="choose">اختار</option>
+              <option value="أوصلها لهايلا بنفسي" data-i18n="hand1">أوصلها لهايلا بنفسي</option>
+              <option value="أشحنها لهايلا" data-i18n="hand2">أشحنها لهايلا</option>
+              <option value="نتفق على موعد الاستلام" data-i18n="hand3">نتفق على موعد الاستلام</option>
+            </select>
+          </label>
+          <label class="field span-2"><span data-i18n="honest">وصف صادق للقطعة</span><textarea name="description" required maxlength="1200" data-i18n-placeholder="descPh" placeholder="الخامة، اللون، وأي ملاحظة عن الاستخدام"></textarea></label>
+          <label class="field span-2"><span data-i18n="sellPhotos">صور القطعة</span><input id="sell-photos" type="file" accept="image/*" multiple></label>
+        </div>
+        <div id="sell-shots" class="shots"></div>
+        <p class="hint" data-i18n="photoHint">3 صور على الأقل ولحد 6: القطعة كاملة، والظهر، وبطاقة المقاس، وأي عيب.</p>
+        <div class="form-actions">
+          <button class="btn" type="submit" data-i18n="sendReq">إرسال الطلب</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="sell-done" class="success-box" hidden style="margin-bottom:3rem">
+      <h2 data-i18n="sellDone">الطلب اتجهز.</h2>
+      <p id="sell-done-note"></p>
+      <pre id="sell-text"></pre>
+      <div class="form-actions">
+        <a class="btn" id="sell-wa" href="#" target="_blank" rel="noopener" hidden data-i18n="openWa">فتح واتساب</a>
+        <button class="btn light" type="button" id="sell-copy" data-i18n="copy">نسخ الرسالة</button>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="js/sell.js"></script>
+</body>
+</html>

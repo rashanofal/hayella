@@ -1,0 +1,314 @@
+{
+  "products": [
+    {
+      "id": "rw-linen",
+      "name": "فستان أبيض أوف شولدر",
+      "nameEn": "White off-shoulder dress",
+      "price": 650,
+      "collection": "vintage",
+      "category": "clothes",
+      "size": "S",
+      "condition": "ممتازة",
+      "color": "أبيض",
+      "fabric": "قطن مطرز",
+      "image": "assets/photos/linen.jpg",
+      "images": [
+        "assets/photos/linen.jpg"
+      ],
+      "description": "فستان أبيض قصير بأكتاف ساقطة وطبقات خفيفة، والتطريز على الصدر والذيل. الصورة للقطعة وهي ملبوسة.",
+      "descriptionEn": "A short white dress with dropped shoulders and light layers. Embroidery on the chest and hem. The photo shows the actual piece being worn.",
+      "measurements": "قصة قصيرة فوق الركبة، أكتاف ساقطة",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-11-20T10:00:00.000Z"
+    },
+    {
+      "id": "rw-coat",
+      "name": "معطف صوف كراميل",
+      "nameEn": "Caramel wool coat",
+      "price": 1290,
+      "collection": "vintage",
+      "category": "clothes",
+      "size": "M",
+      "condition": "ممتازة",
+      "color": "كراميل",
+      "fabric": "صوف",
+      "image": "assets/photos/coat.jpg",
+      "images": [
+        "assets/photos/coat.jpg"
+      ],
+      "description": "معطف لف بلون كراميل، بحزام من نفس القماش. الصوف هادي والقصة تغطي لحد تحت الركبة. الصورة للقطعة وهي ملبوسة.",
+      "descriptionEn": "A wrap coat in caramel, with a matching belt. The wool is quiet and the cut falls below the knee.",
+      "measurements": "الطول تحت الركبة، وبيتقفل بحزام",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-11-12T10:00:00.000Z"
+    },
+    {
+      "id": "rw-shirt",
+      "name": "قميص أزرق بقلوب صغيرة",
+      "nameEn": "Blue shirt with tiny hearts",
+      "price": 320,
+      "collection": "preloved",
+      "category": "clothes",
+      "size": "M",
+      "condition": "جيدة جداً",
+      "color": "أزرق",
+      "fabric": "قطن",
+      "image": "assets/photos/shirt.jpg",
+      "images": [
+        "assets/photos/shirt.jpg"
+      ],
+      "description": "قميص أزرق برسوم قلوب صغيرة، بياقة وجيب صدر وأزرار كاملة. الصورة للقطعة وهي متعلقة.",
+      "descriptionEn": "A blue shirt printed with small hearts, a collar, a chest pocket, and a full button placket.",
+      "measurements": "مقاس البطاقة M",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-03T10:00:00.000Z"
+    },
+    {
+      "id": "rw-blouse",
+      "name": "بلوزة بيضاء مطرزة",
+      "nameEn": "Embroidered white blouse",
+      "price": 420,
+      "collection": "new",
+      "category": "clothes",
+      "size": "S",
+      "condition": "ممتازة",
+      "color": "أبيض",
+      "fabric": "قطن",
+      "image": "assets/photos/satin.jpg",
+      "images": [
+        "assets/photos/satin.jpg"
+      ],
+      "description": "بلوزة بيضاء بتطريز ورد وأوراق، وبتتربط عند الخصر. وصلت حديثاً. الصورة للقطعة وهي ملبوسة.",
+      "descriptionEn": "A white blouse with flower and leaf embroidery, tied at the waist. Newly arrived.",
+      "measurements": "نص كم، وبتتربط من الأمام",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-06T10:00:00.000Z"
+    },
+    {
+      "id": "rw-trousers",
+      "name": "بنطلون واسع وردي ترابي",
+      "nameEn": "Wide dusty-pink trousers",
+      "price": 490,
+      "collection": "preloved",
+      "category": "clothes",
+      "size": "M",
+      "condition": "جيدة جداً",
+      "color": "وردي ترابي",
+      "fabric": "مخلوط",
+      "image": "assets/photos/trousers.jpg",
+      "images": [
+        "assets/photos/trousers.jpg"
+      ],
+      "description": "بنطلون مريح بلون وردي ترابي، بجيوب كبيرة وأساور عند الرجل. الصورة للقطعة وهي ملبوسة.",
+      "descriptionEn": "Easy trousers in a dusty pink, with large pockets and cuffs at the ankle.",
+      "measurements": "خصر مطاط، وجيوب أمامية كبيرة",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-02T10:00:00.000Z"
+    },
+    {
+      "id": "rw-maxi",
+      "name": "فستان ماكسي أزرق فاتح",
+      "nameEn": "Pale blue maxi dress",
+      "price": 750,
+      "collection": "new",
+      "category": "clothes",
+      "size": "M",
+      "condition": "ممتازة",
+      "color": "أزرق فاتح",
+      "fabric": "فيسكوز",
+      "image": "assets/photos/black.jpg",
+      "images": [
+        "assets/photos/black.jpg"
+      ],
+      "description": "فستان طويل أزرق فاتح منقط، بحمالات ورباط عند الخصر وفتحة جانبية. خفيف ومناسب للحر. الصورة للقطعة وهي ملبوسة.",
+      "descriptionEn": "A long pale-blue dotted dress with straps, a waist tie, and a side slit. Light enough for warm weather.",
+      "measurements": "طول كامل، بفتحة جانبية ورباط عند الخصر",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": true,
+      "createdAt": "2026-12-04T10:00:00.000Z"
+    },
+    {
+      "id": "rw-skirt",
+      "name": "تنورة سوداء بكسرات",
+      "nameEn": "Black pleated skirt",
+      "price": 360,
+      "collection": "vintage",
+      "category": "clothes",
+      "size": "S",
+      "condition": "جيدة جداً",
+      "color": "أسود",
+      "fabric": "مخلوط",
+      "image": "assets/photos/skirt.jpg",
+      "images": [
+        "assets/photos/skirt.jpg"
+      ],
+      "description": "تنورة سوداء واسعة بكسرات وفيونكة عند الخصر. في الصورة ظاهرة مع قميص مخطط، والقطعة المعروضة هي التنورة فقط.",
+      "descriptionEn": "A full black skirt with pleats and a bow at the waist. The photo shows it with a striped shirt; only the skirt is for sale.",
+      "measurements": "واسعة، بفيونكة عند الخصر",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-11-28T10:00:00.000Z"
+    },
+    {
+      "id": "rw-shoes",
+      "name": "حذاء جلد بني بمشبك",
+      "nameEn": "Brown leather Mary Jane",
+      "price": 590,
+      "collection": "preloved",
+      "category": "shoes",
+      "size": "38",
+      "condition": "جيدة جداً",
+      "color": "بني",
+      "fabric": "جلد",
+      "image": "assets/photos/loafers.jpg",
+      "images": [
+        "assets/photos/loafers.jpg"
+      ],
+      "description": "حذاء جلد بني حريمي بمشبك واحد وكعب بسيط. المقاس 38.",
+      "descriptionEn": "A women's brown leather flat with one buckle and a low heel. Size 38.",
+      "measurements": "مقاس 38",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "rw-bag",
+      "name": "شنطة يد خضراء",
+      "nameEn": "Deep green handbag",
+      "price": 390,
+      "collection": "vintage",
+      "category": "bags",
+      "size": "فري سايز",
+      "condition": "ممتازة",
+      "color": "أخضر عميق",
+      "fabric": "جلد",
+      "image": "assets/photos/bag.jpg",
+      "images": [
+        "assets/photos/bag.jpg"
+      ],
+      "description": "شنطة يد صغيرة بلون أخضر عميق، بقفل ذهبي ويد قصيرة. من غير لوجو ظاهر. البطانة مش ظاهرة في الصورة، وبنراجعها قبل الشحن.",
+      "descriptionEn": "A small deep-green handbag with a gold clasp and a short handle. No visible logo.",
+      "measurements": "يد قصيرة، وقفل ذهبي",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-11-08T10:00:00.000Z"
+    },
+    {
+      "id": "rw-neck",
+      "name": "سلسلتان رفيعتان",
+      "nameEn": "Two fine necklaces",
+      "price": 140,
+      "collection": "new",
+      "category": "accessories",
+      "size": "فري سايز",
+      "condition": "ممتازة",
+      "color": "ذهبي",
+      "fabric": "معدن",
+      "image": "assets/photos/neck.jpg",
+      "images": [
+        "assets/photos/neck.jpg"
+      ],
+      "description": "سلسلتان رفيعتان بيتباعوا مع بعض. واحدة بخرز صغير، والتانية بدلّاية بيضاوية. الصورة بتوضح الطول وهما ملبوسين.",
+      "descriptionEn": "Two fine necklaces sold together. One with small beads, one with an oval pendant.",
+      "measurements": "واحدة بخرز صغير، والتانية بدلّاية",
+      "measures": {
+        "length": "",
+        "width": "",
+        "chest": "",
+        "waist": "",
+        "shoulder": "",
+        "weight": ""
+      },
+      "source": "shop",
+      "status": "available",
+      "featured": false,
+      "createdAt": "2026-12-06T12:00:00.000Z"
+    }
+  ]
+}

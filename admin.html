@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <script>try{if(localStorage.getItem("hayella.lang")==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl";}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F1EB">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/photos/LOGO.jpg">
+  <meta name="robots" content="noindex">
+  <title>لوحة التحكم — HAYELLA</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin">
+  <div id="site-header"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <main id="content" class="wide">
+    <section id="login-panel" class="auth panel">
+      <p class="eyebrow latin">Studio</p>
+      <h1 data-ar="لوحة هايلا" data-en="Hayella studio">Hayella studio</h1>
+      <p class="hint" data-ar="الدخول من هنا لإضافة القطع والصور والأسعار." data-en="Sign in here to add pieces, photos, and prices.">Sign in here to add pieces, photos, and prices.</p>
+      <p class="form-error" id="login-error" hidden></p>
+      <form id="login-form">
+        <label class="field"><span data-ar="كلمة المرور" data-en="Password">Password</span><input id="password" type="password" autocomplete="current-password" required></label>
+        <div class="form-actions"><button class="btn" type="submit" data-ar="دخول" data-en="Sign in">Sign in</button></div>
+      </form>
+    </section>
+
+    <section id="dash" hidden>
+      <header class="page-head">
+        <p class="eyebrow latin">Studio</p>
+        <h1 data-ar="القطع والطلبات" data-en="Pieces and orders">Pieces and orders</h1>
+        <p id="mode-note"></p>
+        <button class="btn light" type="button" id="logout-btn" data-ar="خروج" data-en="Sign out">Sign out</button>
+      </header>
+      <p class="notice" id="whatsapp-note" hidden></p>
+      <div class="stats" id="stats"></div>
+      <div class="tabs" role="tablist">
+        <button type="button" class="active" data-tab="products" data-ar="القطع" data-en="Pieces">Pieces</button>
+        <button type="button" data-tab="requests" data-ar="طلبات البيع" data-en="Sell requests">Sell requests</button>
+        <button type="button" data-tab="orders" data-ar="طلبات الشراء" data-en="Orders">Orders</button>
+        <button type="button" data-tab="settings" data-ar="الإعدادات" data-en="Settings">Settings</button>
+      </div>
+
+      <div id="tab-products">
+        <form id="product-form" class="panel">
+          <h2 id="form-title" data-ar="إضافة قطعة" data-en="Add a piece">Add a piece</h2>
+          <p class="hint" data-ar="اكتب المقاسات اللي تناسب القطعة. الملابس: طول وعرض وصدر وكتف. الشنط والأحذية: طول وعرض. الوزن بالجرام للشحن. السعر من هنا هو اللي يظهر في المتجر." data-en="Write the measurements that fit the piece. Clothes: length, width, chest, and shoulder. Bags and shoes: length and width. Weight is in grams, for shipping. The price here is the price in the shop.">Write the measurements that fit the piece. Clothes: length, width, chest, and shoulder. Bags and shoes: length and width. Weight is in grams, for shipping. The price here is the price in the shop.</p>
+          <div class="form-grid">
+            <label class="field"><span data-ar="الاسم بالعربي" data-en="Arabic name">Arabic name</span><input name="name" required maxlength="120"></label>
+            <label class="field"><span data-ar="الاسم بالإنجليزي" data-en="English name">English name</span><input name="nameEn" maxlength="120"></label>
+            <label class="field"><span data-ar="السعر بالجنيه" data-en="Price in EGP">Price in EGP</span><input name="price" type="number" min="1" step="1" required></label>
+            <label class="field"><span data-ar="المجموعة" data-en="Collection">Collection</span>
+              <select name="collection">
+                <option value="new" data-ar="وصل حديثاً" data-en="New arrivals">New arrivals</option>
+                <option value="vintage" data-ar="فينتج" data-en="Vintage">Vintage</option>
+                <option value="preloved" data-ar="بريلوفد" data-en="Preloved">Preloved</option>
+              </select>
+            </label>
+            <label class="field"><span data-ar="القسم" data-en="Category">Category</span>
+              <select name="category" id="category-field">
+                <option value="clothes">ملابس</option>
+                <option value="bags">شنط</option>
+                <option value="shoes">أحذية</option>
+                <option value="accessories">إكسسوارات</option>
+              </select>
+            </label>
+            <label class="field"><span data-ar="المقاس" data-en="Size">Size</span><input name="size" data-ph="1" data-ar="M أو 38 أو فري سايز" data-en="M, 38, or free size" placeholder="M, 38, or free size"></label>
+            <label class="field"><span data-ar="الحالة" data-en="Condition">Condition</span>
+              <select name="condition">
+                <option value="ممتازة">ممتازة · Excellent</option>
+                <option value="جيدة جداً">جيدة جداً · Very good</option>
+                <option value="جيدة">جيدة · Good</option>
+              </select>
+            </label>
+            <label class="field"><span data-ar="اللون" data-en="Colour">Colour</span><input name="color"></label>
+            <label class="field"><span data-ar="الخامة" data-en="Cloth">Cloth</span><input name="fabric"></label>
+            <label class="field measure"><span data-ar="الطول سم" data-en="Length cm">Length cm</span><input name="length" inputmode="decimal" placeholder="110"></label>
+            <label class="field measure"><span data-ar="العرض سم" data-en="Width cm">Width cm</span><input name="width" inputmode="decimal" placeholder="48"></label>
+            <label class="field measure clothes-only"><span data-ar="الصدر سم" data-en="Chest cm">Chest cm</span><input name="chest" inputmode="decimal"></label>
+            <label class="field measure clothes-only"><span data-ar="الخصر سم" data-en="Waist cm">Waist cm</span><input name="waist" inputmode="decimal"></label>
+            <label class="field measure clothes-only"><span data-ar="الكتف سم" data-en="Shoulder cm">Shoulder cm</span><input name="shoulder" inputmode="decimal"></label>
+            <label class="field measure"><span data-ar="الوزن جم" data-en="Weight g">Weight g</span><input name="weight" inputmode="decimal" placeholder="280"></label>
+            <label class="field span-2"><span data-ar="ملاحظة القياس" data-en="Fit note">Fit note</span><input name="measurements" data-ph="1" data-ar="مثال: القصة واسعة، الطول تحت الركبة" data-en="Example: a full cut, below the knee" placeholder="Example: a full cut, below the knee"></label>
+            <label class="field span-2"><span data-ar="ملاحظة القياس بالإنجليزي" data-en="Fit note in English">Fit note in English</span><input name="measurementsEn"></label>
+            <label class="field span-2"><span data-ar="الوصف بالعربي" data-en="Arabic description">Arabic description</span><textarea name="description" rows="4" required></textarea></label>
+            <label class="field span-2"><span data-ar="الوصف بالإنجليزي" data-en="English description">English description</span><textarea name="descriptionEn" rows="3"></textarea></label>
+            <label class="field span-2"><span data-ar="صور من الجهاز، لحد 8" data-en="Photos from this computer, up to 8">Photos from this computer, up to 8</span><input id="photo-files" name="file" type="file" accept="image/*" multiple></label>
+            <label class="field"><span data-ar="المصدر" data-en="Source">Source</span>
+              <select name="source">
+                <option value="shop" data-ar="متجر هايلا" data-en="Hayella shop">Hayella shop</option>
+                <option value="consignment" data-ar="عمولة" data-en="Consignment">Consignment</option>
+              </select>
+            </label>
+            <label class="field"><span data-ar="الظهور" data-en="Visibility">Visibility</span>
+              <select name="status">
+                <option value="available" data-ar="متاحة في المتجر" data-en="Available in the shop">Available in the shop</option>
+                <option value="hidden" data-ar="مخفية لحد المراجعة" data-en="Hidden until review">Hidden until review</option>
+                <option value="sold" data-ar="اتباعت" data-en="Sold">Sold</option>
+              </select>
+            </label>
+            <label class="check span-2"><input name="featured" type="checkbox"> <span data-ar="تظهر في مختارات الرئيسية" data-en="Show in the homepage edit">Show in the homepage edit</span></label>
+          </div>
+          <div id="shots" class="shots"></div>
+          <div class="form-actions">
+            <button class="btn" type="submit" data-ar="حفظ القطعة" data-en="Save piece">Save piece</button>
+            <button class="btn light" type="button" id="cancel-edit" hidden data-ar="إلغاء التعديل" data-en="Cancel edit">Cancel edit</button>
+            <a id="preview-link" href="#" target="_blank" rel="noopener" hidden data-ar="معاينة" data-en="Preview">Preview</a>
+          </div>
+        </form>
+        <label class="field" style="margin-top:1.4rem"><span data-ar="بحث في القطع" data-en="Search pieces">Search pieces</span><input id="product-search" type="search"></label>
+        <div id="product-list"></div>
+      </div>
+
+      <div id="tab-requests" hidden></div>
+      <div id="tab-orders" hidden></div>
+      <div id="tab-settings" hidden>
+        <form id="pay-form" class="panel">
+          <h2 data-ar="رقم التحويل" data-en="Transfer number">Transfer number</h2>
+          <p class="hint" data-ar="الرقم يظهر في السلة. الزبون يحوّل عليه بإنستا باي أو فودافون كاش." data-en="The number appears in the bag. The customer transfers to it by InstaPay or Vodafone Cash.">The number appears in the bag. The customer transfers to it by InstaPay or Vodafone Cash.</p>
+          <div class="admin-line">
+            <label><span data-ar="الرقم" data-en="Number">Number</span> <input id="pay-number" inputmode="numeric" maxlength="15" required></label>
+            <button class="btn" type="submit" data-ar="حفظ الرقم" data-en="Save number">Save number</button>
+          </div>
+        </form>
+        <form id="wa-form" class="panel">
+          <h2 data-ar="واتساب هايلا" data-en="Hayella WhatsApp">Hayella WhatsApp</h2>
+          <p class="hint" data-ar="الرقم اللي الزبون والبائع يفتحوا عليه الشات من أسفل الموقع وصفحة القطعة وصفحة البيع." data-en="The number customers and sellers open a chat with, from the footer, the piece page, and the sell page.">The number customers and sellers open a chat with, from the footer, the piece page, and the sell page.</p>
+          <div class="admin-line">
+            <label><span data-ar="الرقم" data-en="Number">Number</span> <input id="wa-number" inputmode="numeric" maxlength="15" required></label>
+            <button class="btn" type="submit" data-ar="حفظ الواتساب" data-en="Save WhatsApp">Save WhatsApp</button>
+          </div>
+        </form>
+        <form id="ship-form" class="panel">
+          <h2 data-ar="أسعار الشحن" data-en="Shipping prices">Shipping prices</h2>
+          <p class="hint" data-ar="سعر الشحن لطرود الملابس الصغيرة: 75 ج.م للقاهرة والجيزة، و100 ج.م لباقي المحافظات. غيّر الرقم لما يوصل سعر شركة الشحن." data-en="Shipping for small clothing parcels: EGP 75 for Cairo and Giza, and EGP 100 for the other governorates. Change the number when the courier price changes.">Shipping for small clothing parcels: EGP 75 for Cairo and Giza, and EGP 100 for the other governorates. Change the number when the courier price changes.</p>
+          <div id="ship-fields" class="form-grid"></div>
+          <div class="form-actions"><button class="btn" type="submit" data-ar="حفظ أسعار الشحن" data-en="Save shipping prices">Save shipping prices</button></div>
+        </form>
+        <form id="cat-form" class="panel">
+          <h2 data-ar="الأقسام" data-en="Categories">Categories</h2>
+          <p class="hint" data-ar="من هنا تغيّر اسم أي قسم أو تضيف قسم جديد، والتعديل يفضل محفوظ على الموقع." data-en="Rename a category or add a new one here. The change stays saved on the site.">Rename a category or add a new one here. The change stays saved on the site.</p>
+          <div id="cat-fields"></div>
+          <div class="form-actions">
+            <button class="btn light" type="button" id="cat-add" data-ar="قسم جديد" data-en="New category">New category</button>
+            <button class="btn" type="submit" data-ar="حفظ الأقسام" data-en="Save categories">Save categories</button>
+          </div>
+        </form>
+      <div class="backup">
+        <p class="hint" data-ar="تنزيل نسخة القطع ملف فيه صور القطع وأسعارها، تحتفظي بيه لو حصل خطأ. مش بيانات العملاء. استيراد النسخة يرجّع الملف ده. استعادة العينات تمسح تعديلات القطع وترجع قطع التجربة." data-en="Download pieces saves the photos and prices, to keep if something goes wrong. It is not customer data. Import brings that file back. Restore samples clears piece edits and brings the sample pieces back.">Download pieces saves the photos and prices, to keep if something goes wrong. It is not customer data. Import brings that file back. Restore samples clears piece edits and brings the sample pieces back.</p>
+        <button class="btn light" type="button" id="export-btn" data-ar="تنزيل نسخة القطع" data-en="Download pieces">Download pieces</button>
+        <label class="btn light"><span data-ar="استيراد نسخة القطع" data-en="Import pieces">Import pieces</span><input id="import-file" type="file" accept="application/json" hidden></label>
+        <button class="btn light" type="button" id="reset-btn" data-ar="استعادة العينات" data-en="Restore samples">Restore samples</button>
+        <button class="btn light" type="button" id="upload-local" hidden data-ar="رفع التعديلات المحلية" data-en="Upload local edits">Upload local edits</button>
+      </div>
+      </div>
+    </section>
+  </main>
+  <div id="receipt-view" class="lightbox" hidden>
+    <button class="btn light lightbox-close" type="button" id="receipt-close" data-ar="إغلاق" data-en="Close">Close</button>
+    <img id="receipt-full" alt="Payment receipt">
+  </div>
+  <div id="site-footer"></div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
