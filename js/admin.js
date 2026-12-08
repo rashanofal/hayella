@@ -430,7 +430,12 @@
     label.setAttribute("data-ar", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
     label.setAttribute("data-en", show ? "Hide password" : "Show password");
     label.textContent = en() ? label.getAttribute("data-en") : label.getAttribute("data-ar");
-    $("show-password").setAttribute("aria-pressed", show ? "true" : "false");
+    const button = $("show-password");
+    button.setAttribute("aria-pressed", show ? "true" : "false");
+    const openEye = button.querySelector(".eye-open");
+    const shutEye = button.querySelector(".eye-shut");
+    if (openEye) openEye.hidden = show;
+    if (shutEye) shutEye.hidden = !show;
     input.focus();
   });
 

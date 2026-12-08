@@ -313,7 +313,8 @@ html[lang="en"] .story-line { display: none; }
   font-size: .88rem;
   cursor: pointer;
 }
-.reveal svg { width: 1.05rem; height: 1.05rem; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.reveal svg { width: 18px; height: 18px; max-width: 18px; max-height: 18px; flex: 0 0 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.reveal svg path, .reveal svg circle { fill: none; stroke: currentColor; }
 .reveal .eye-shut { display: none; }
 .reveal[aria-pressed="true"] .eye-open { display: none; }
 .reveal[aria-pressed="true"] .eye-shut { display: block; }
@@ -497,21 +498,38 @@ button.shot { padding: 0; border: 0; background: none; cursor: zoom-in; }
   :root { --header: 4.4rem; }
   .menu-btn { display: inline-flex; }
   .sell-cta { display: none; }
-  .nav-links {
-    display: none;
+  .nav-links { display: none; }
+  body.nav-open { overflow: hidden; }
+  body.nav-open #site-header {
     position: fixed;
     inset: 0;
+    z-index: 80;
     background: var(--ivory);
-    z-index: 45;
+    backdrop-filter: none;
+    overflow: auto;
+  }
+  body.nav-open .bar {
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    background: var(--ivory);
+  }
+  body.nav-open .bar-actions { margin-inline-start: auto; }
+  body.nav-open .nav-links {
+    display: flex;
+    position: static;
+    order: 3;
+    flex: 1 0 100%;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: center;
-    padding: 5rem 1.6rem;
-    gap: 1rem;
+    justify-content: flex-start;
+    gap: 1.15rem;
+    margin: 0;
+    padding: 1.3rem 0 2.4rem;
+    background: var(--ivory);
     font-size: 1.45rem;
+    z-index: 1;
   }
-  body.nav-open { overflow: hidden; }
-  body.nav-open .nav-links { display: flex; }
   body.nav-open .nav-sell { display: inline-flex; }
 }
 html[lang="ar"] .eyebrow.latin,
@@ -531,7 +549,6 @@ html[lang="ar"] .pill {
   .admin-item { grid-template-columns: 72px 1fr; }
   .form-grid .measure input { font-size: 16px; }
   .order-money { grid-template-columns: 1fr; }
-  .nav-links { padding-top: 6.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

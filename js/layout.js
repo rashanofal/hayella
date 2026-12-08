@@ -127,19 +127,29 @@
     }
   }
 
+  function closeNav() {
+    document.body.classList.remove("nav-open");
+    const button = document.querySelector("[data-menu]");
+    if (button) button.setAttribute("aria-expanded", "false");
+  }
+
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-menu]");
-    if (!button) return;
-    const open = document.body.classList.toggle("nav-open");
-    button.setAttribute("aria-expanded", open ? "true" : "false");
+    if (button) {
+      const open = document.body.classList.toggle("nav-open");
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    const link = event.target.closest("#site-nav a");
+    if (!link) return;
+    event.preventDefault();
+    const href = link.getAttribute("href");
+    closeNav();
+    if (href) window.location.href = href;
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      document.body.classList.remove("nav-open");
-      const button = document.querySelector("[data-menu]");
-      if (button) button.setAttribute("aria-expanded", "false");
-    }
+    if (event.key === "Escape") closeNav();
   });
 
   window.addEventListener("rewear:cart", updateCount);
