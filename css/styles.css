@@ -299,6 +299,25 @@ html[lang="en"] .story-line { display: none; }
   padding: .75rem .8rem;
 }
 .field textarea { resize: vertical; min-height: 110px; }
+.reveal {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .15rem 0 .2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+.reveal svg { width: 1.05rem; height: 1.05rem; display: block; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .eye-shut { display: none; }
+.reveal[aria-pressed="true"] .eye-open { display: none; }
+.reveal[aria-pressed="true"] .eye-shut { display: block; }
+.reveal:hover { color: var(--rose); }
 .count { color: var(--muted); margin: .2rem 0 1rem; }
 .empty { padding: 2.5rem 0 3rem; color: var(--muted); }
 

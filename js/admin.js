@@ -422,6 +422,18 @@
     Rewear.toast(tx("اتحفظت", "Saved"));
   }
 
+  $("show-password").addEventListener("click", () => {
+    const input = $("password");
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    const label = $("show-password").querySelector("span");
+    label.setAttribute("data-ar", show ? "إخفاء كلمة المرور" : "إظهار كلمة المرور");
+    label.setAttribute("data-en", show ? "Hide password" : "Show password");
+    label.textContent = en() ? label.getAttribute("data-en") : label.getAttribute("data-ar");
+    $("show-password").setAttribute("aria-pressed", show ? "true" : "false");
+    input.focus();
+  });
+
   $("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const password = $("password").value;

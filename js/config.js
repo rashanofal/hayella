@@ -4,7 +4,7 @@
 // كلمة المرور لازم تطابق ADMIN_PASSWORD جوه server.js
 window.REWEAR_CONFIG = {
   whatsapp: "01014298200",
-  adminPassword: "closed",
+  adminPassword: "rasha1982",
   instagram: "hayella103",
   facebook: "https://www.facebook.com/profile.php?id=6156994275756",
   tiktok: "hayella103",
