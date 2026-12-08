@@ -1,4 +1,4 @@
-const CACHE = "hayella-v8";
+const CACHE = "hayella-v9";
 const SHELL = ["./index.html", "./css/styles.css", "./js/i18n.js", "./js/store.js", "./js/layout.js", "./assets/photos/LOGO.jpg"];
 
 self.addEventListener("install", (event) => {

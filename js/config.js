@@ -6,7 +6,7 @@ window.REWEAR_CONFIG = {
   whatsapp: "01014298200",
   adminPassword: "rasha1982",
   instagram: "hayella103",
-  facebook: "https://www.facebook.com/profile.php?id=6156994275756",
+  facebook: "https://www.facebook.com/profile.php?id=61596994275756",
   tiktok: "hayella103",
   commission: "20–30%"
 };
