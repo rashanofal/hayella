@@ -36,6 +36,15 @@
   function showDash(on) {
     $("login-panel").hidden = on;
     $("dash").hidden = !on;
+    document.body.classList.toggle("admin-in", on);
+    if (!on) closeNotify();
+  }
+
+  function closeNotify() {
+    const panel = $("notify-panel");
+    const button = $("notify-btn");
+    if (panel) panel.hidden = true;
+    if (button) button.setAttribute("aria-expanded", "false");
   }
 
   function syncMeasures() {
@@ -742,28 +751,26 @@
     }
   });
   $("product-search").addEventListener("input", () => { paintProducts(); });
-  $("notify-btn").addEventListener("click", (event) => {
-    event.stopPropagation();
-    const panel = $("notify-panel");
-    const open = panel.hidden;
-    panel.hidden = !open;
-    $("notify-btn").setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  $("notify-panel").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-open-tab]");
-    if (!button) return;
-    const name = button.getAttribute("data-open-tab");
-    const tab = document.querySelector(`.tabs [data-tab="${name}"]`);
-    if (tab) tab.click();
-    $("notify-panel").hidden = true;
-    $("notify-btn").setAttribute("aria-expanded", "false");
-  });
   document.addEventListener("click", (event) => {
+    const bell = event.target.closest("#notify-btn");
+    if (bell) {
+      event.stopPropagation();
+      const panel = $("notify-panel");
+      if (!panel) return;
+      const open = panel.hidden;
+      panel.hidden = !open;
+      bell.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    const note = event.target.closest("#notify-panel [data-open-tab]");
+    if (note) {
+      const tab = document.querySelector(`.tabs [data-tab="${note.getAttribute("data-open-tab")}"]`);
+      if (tab) tab.click();
+      closeNotify();
+      return;
+    }
     if (event.target.closest(".notify")) return;
-    const panel = $("notify-panel");
-    if (!panel) return;
-    panel.hidden = true;
-    $("notify-btn").setAttribute("aria-expanded", "false");
+    closeNotify();
   });
   document.querySelector(".tabs").addEventListener("click", (event) => {
     const button = event.target.closest("[data-tab]");

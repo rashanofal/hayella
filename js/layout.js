@@ -30,6 +30,13 @@
           <button class="lang-btn" type="button" data-lang-toggle>EN</button>
           <a class="btn btn-small sell-cta" href="sell.html">${tr("navSell", "بيع قطعة")}</a>
           <a class="cart-link" href="cart.html">${tr("navCart", "السلة")} <span id="cart-count">0</span></a>
+          ${(document.body.dataset.page || "") === "admin" ? `<div class="notify">
+            <button class="notify-btn" type="button" id="notify-btn" aria-expanded="false" aria-label="${window.HayellaLang && HayellaLang.get() === "en" ? "Notifications" : "الإشعارات"}">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M10 20a2 2 0 0 0 4 0"/></svg>
+              <span id="notify-count" class="notify-count" hidden>0</span>
+            </button>
+            <div id="notify-panel" class="notify-panel" hidden></div>
+          </div>` : ""}
           <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav">${tr("menu", "القائمة")}</button>
         </div>
       </div>`;
