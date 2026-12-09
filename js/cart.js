@@ -110,7 +110,9 @@
       <section id="order-ready" class="success-box" hidden style="margin:1rem 0 2rem">
         <h2>${tr("sentTitle")}</h2>
         <p>${tr("sentText")}</p>
+        <p class="meta" id="order-ready-id"></p>
         <div class="form-actions">
+          <a class="btn" id="order-wa" href="#" target="_blank" rel="noopener" hidden>${tr("openWa")}</a>
           <a class="btn light" href="shop.html">${tr("keep")}</a>
         </div>
       </section>`;
@@ -159,6 +161,12 @@
   async function onSubmit(event) {
     event.preventDefault();
     const error = document.getElementById("cart-error");
+    const notice = Rewear.hasWhatsapp() ? window.open("", "_blank") : null;
+    const stop = (text) => {
+      if (notice && !notice.closed) notice.close();
+      error.hidden = false;
+      error.textContent = text;
+    };
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
     const phone = String(data.get("phone") || "").trim();
@@ -170,27 +178,23 @@
     if (city === "أخرى") city = cityLabel;
     const file = document.getElementById("receipt").files[0];
     if (!name || !Rewear.validPhone(phone) || !city) {
-      error.hidden = false;
-      error.textContent = tr("cartErr");
+      stop(tr("cartErr"));
       return;
     }
     if (!file) {
-      error.hidden = false;
-      error.textContent = tr("receiptNeed");
+      stop(tr("receiptNeed"));
       return;
     }
     const available = rows().filter((item) => item.product && item.product.status === "available");
     if (!available.length) {
-      error.hidden = false;
-      error.textContent = tr("noCart");
+      stop(tr("noCart"));
       return;
     }
     let receipt = "";
     try {
       receipt = await Rewear.fileToDataUrl(file);
     } catch {
-      error.hidden = false;
-      error.textContent = tr("receiptNeed");
+      stop(tr("receiptNeed"));
       return;
     }
     error.hidden = true;
@@ -221,12 +225,21 @@
     try {
       await Rewear.addOrder(order);
     } catch {
-      error.hidden = false;
-      error.textContent = tr("receiptNeed");
+      stop(tr("receiptNeed"));
       return;
     }
+    const link = Rewear.waLink(message(order));
+    if (notice && link) notice.location.href = link;
+    else if (notice && !notice.closed) notice.close();
     Rewear.clearCart();
     document.getElementById("cart-app").querySelector(".cart-layout")?.remove();
+    const readyId = document.getElementById("order-ready-id");
+    const readyWa = document.getElementById("order-wa");
+    if (readyId) readyId.textContent = `${tr("orderNo")}: ${order.id}`;
+    if (readyWa && link) {
+      readyWa.hidden = false;
+      readyWa.href = link;
+    }
     document.getElementById("order-ready").hidden = false;
   }
 

@@ -259,6 +259,15 @@
     ].join("\n");
   }
 
+  function phoneLink(item) {
+    const hello = item.lang === "en"
+      ? `Hello, this is Hayella about order ${item.id}`
+      : `أهلاً، هايلا بخصوص الطلب ${item.id}`;
+    const link = customerWa(item.phone, hello);
+    const number = Rewear.esc(item.phone);
+    return link ? `<a href="${Rewear.esc(link)}" target="_blank" rel="noopener">${number}</a>` : number;
+  }
+
   function customerWa(phone, text) {
     let digits = String(phone || "").replace(/\D/g, "");
     if (digits.startsWith("01")) digits = `2${digits}`;
@@ -314,7 +323,7 @@
         <header class="order-head">
           <div>
             <h3>${Rewear.esc(item.customerName)}</h3>
-            <p class="meta">${Rewear.esc(item.phone)} · ${Rewear.esc(en() && item.cityLabel ? item.cityLabel : Rewear.cityOf(item.city))}</p>
+            <p class="meta">${tx("موبايل العميل", "Customer mobile")}: ${phoneLink(item)} · ${Rewear.esc(en() && item.cityLabel ? item.cityLabel : Rewear.cityOf(item.city))}</p>
           </div>
           <span class="order-flag${orderSent(item) ? " is-sent" : ""}">${orderSent(item) ? tx("الرسالة اتبعتت", "Message sent") : tx("لسه الرسالة ماتبعتهوش", "Message not sent yet")}</span>
         </header>
@@ -451,7 +460,9 @@
     sessionStorage.setItem("rewear.token", password);
     $("login-error").hidden = true;
     showDash(true);
+    if (window.Notification && Notification.permission === "default") Notification.requestPermission().catch(() => {});
     await paint();
+    startWatch();
   });
 
   form().addEventListener("submit", async (event) => {
@@ -779,11 +790,62 @@
     if (authed()) paint();
   });
 
+  const seen = { orders: new Set(), requests: new Set(), ready: false };
+
+  function alertAdmin(title, body) {
+    Rewear.toast(title);
+    if (!window.Notification || Notification.permission !== "granted") return;
+    try { new Notification(title, { body }); } catch { /* المتصفح رفض الإشعار */ }
+  }
+
+  async function watchNew() {
+    if (!authed()) return;
+    let orders = null;
+    let requests = null;
+    try { orders = await Rewear.listOrders(); } catch { orders = null; }
+    try { requests = await Rewear.listRequests(); } catch { requests = null; }
+    if (!seen.ready) {
+      (orders || []).forEach((item) => seen.orders.add(item.id));
+      (requests || []).forEach((item) => seen.requests.add(item.id));
+      seen.ready = true;
+      return;
+    }
+    const freshOrders = (orders || []).filter((item) => !seen.orders.has(item.id));
+    const freshRequests = (requests || []).filter((item) => !seen.requests.has(item.id));
+    freshOrders.forEach((item) => seen.orders.add(item.id));
+    freshRequests.forEach((item) => seen.requests.add(item.id));
+    if (freshOrders.length) {
+      alertAdmin(
+        tx("طلب شراء جديد", "New order"),
+        freshOrders.map((item) => `${item.customerName} · ${item.phone}`).join("\n")
+      );
+      try { await paintOrders(); } catch { /* اللوحة تتحدث في الجولة الجاية */ }
+    }
+    if (freshRequests.length) {
+      alertAdmin(
+        tx("طلب بيع جديد", "New sell request"),
+        freshRequests.map((item) => `${item.name} · ${item.phone}`).join("\n")
+      );
+      try { await paintRequests(); } catch { /* اللوحة تتحدث في الجولة الجاية */ }
+    }
+  }
+
+  let watching = false;
+
+  function startWatch() {
+    seen.ready = false;
+    watchNew();
+    if (watching) return;
+    watching = true;
+    setInterval(watchNew, 20000);
+  }
+
   Rewear.ready.then(async () => {
     syncMeasures();
     applyChrome();
     if (!authed()) return;
     showDash(true);
     await paint();
+    startWatch();
   });
 })();
