@@ -249,6 +249,32 @@
     return sessionStorage.getItem("rewear.token") || "";
   }
 
+  async function checkPassword(password) {
+    if (state.mode !== "server") {
+      return password === String((window.REWEAR_CONFIG || {}).adminPassword || "");
+    }
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password })
+    });
+    if (response.status === 401) return false;
+    if (!response.ok) throw new Error("login");
+    return true;
+  }
+
+  async function changePassword(current, next) {
+    if (state.mode !== "server") throw new Error("offline");
+    const response = await fetch("/api/password", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Admin-Token": token() },
+      body: JSON.stringify({ current, next })
+    });
+    if (response.status === 401) throw new Error("unauthorized");
+    if (response.status === 400) throw new Error("bad");
+    if (!response.ok) throw new Error("save");
+  }
+
   function localMobile(value) {
     const digits = String(value || "").replace(/\D/g, "");
     const local = digits.startsWith("20") && digits.length === 12 ? `0${digits.slice(2)}` : digits;
@@ -685,6 +711,8 @@
   window.Rewear = {
     ready: loadSettings().then(() => bootstrap()),
     mode: () => state.mode,
+    checkPassword,
+    changePassword,
     products,
     all,
     getProduct,

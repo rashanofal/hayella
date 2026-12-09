@@ -19,7 +19,7 @@
   <div id="site-header"></div>
   <script src="js/i18n.js?v=12"></script>
   <script src="js/config.js?v=9"></script>
-  <script src="js/store.js?v=11"></script>
+  <script src="js/store.js?v=14"></script>
   <script src="js/layout.js?v=12"></script>
   <main id="content" class="wide">
     <section id="login-panel" class="auth panel">
@@ -129,6 +129,19 @@
       <div id="tab-requests" hidden></div>
       <div id="tab-orders" hidden></div>
       <div id="tab-settings" hidden>
+        <form id="pass-form" class="panel">
+          <h2 data-ar="كلمة دخول الإدارة" data-en="Studio password">Studio password</h2>
+          <p class="hint" id="pass-offline" hidden data-ar="تغيير كلمة الدخول يُحفظ بعد رفع الموقع على السيرفر، ويعمل بعد ذلك من أي جهاز." data-en="The password can be changed after the site is on the server, and then it works from any device.">The password can be changed after the site is on the server, and then it works from any device.</p>
+          <div id="pass-fields">
+            <p class="hint" data-ar="الكلمة الجديدة تُحفظ على السيرفر. استخدمي 8 أحرف على الأقل، وتعمل من أي جهاز يفتح الموقع." data-en="The new password is saved on the server. Use at least 8 characters. It works from any device that opens the site.">The new password is saved on the server. Use at least 8 characters. It works from any device that opens the site.</p>
+            <div class="form-grid">
+              <label class="field"><span data-ar="الكلمة الحالية" data-en="Current password">Current password</span><input id="pass-current" type="password" autocomplete="current-password" required></label>
+              <label class="field"><span data-ar="الكلمة الجديدة" data-en="New password">New password</span><input id="pass-next" type="password" autocomplete="new-password" minlength="8" maxlength="80" required></label>
+              <label class="field"><span data-ar="تأكيد الكلمة الجديدة" data-en="Confirm the new password">Confirm the new password</span><input id="pass-again" type="password" autocomplete="new-password" minlength="8" maxlength="80" required></label>
+            </div>
+            <div class="form-actions"><button class="btn" type="submit" data-ar="تغيير كلمة الدخول" data-en="Change password">Change password</button></div>
+          </div>
+        </form>
         <form id="pay-form" class="panel">
           <h2 data-ar="رقم التحويل" data-en="Transfer number">Transfer number</h2>
           <p class="hint" data-ar="الرقم يظهر في السلة. الزبون يحوّل عليه بإنستا باي أو فودافون كاش." data-en="The number appears in the bag. The customer transfers to it by InstaPay or Vodafone Cash.">The number appears in the bag. The customer transfers to it by InstaPay or Vodafone Cash.</p>
@@ -175,6 +188,6 @@
     <img id="receipt-full" alt="Payment receipt">
   </div>
   <div id="site-footer"></div>
-  <script src="js/admin.js?v=13"></script>
+  <script src="js/admin.js?v=14"></script>
 </body>
 </html>

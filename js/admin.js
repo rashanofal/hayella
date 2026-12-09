@@ -501,6 +501,11 @@
     paintShipping();
     paintCategories();
     fillCategorySelect();
+    const onServer = Rewear.mode() === "server";
+    const passOffline = $("pass-offline");
+    const passFields = $("pass-fields");
+    if (passOffline) passOffline.hidden = onServer;
+    if (passFields) passFields.hidden = !onServer;
     $("whatsapp-note").hidden = Rewear.hasWhatsapp();
     if (!Rewear.hasWhatsapp()) $("whatsapp-note").textContent = tx("رقم واتساب غير مضاف في الإعدادات، لذلك لا يمكن للعملاء فتح المحادثة.", "The WhatsApp number in Settings is still empty, so customers cannot open a chat.");
     await paintProducts();
@@ -535,10 +540,49 @@
     input.focus();
   });
 
+  $("pass-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (Rewear.mode() !== "server") {
+      Rewear.toast(tx("تغيير كلمة الدخول يحتاج إلى السيرفر.", "Changing the password needs the server."));
+      return;
+    }
+    const current = $("pass-current").value;
+    const next = $("pass-next").value;
+    const again = $("pass-again").value;
+    if (next.length < 8) {
+      Rewear.toast(tx("الكلمة الجديدة 8 أحرف على الأقل.", "The new password needs at least 8 characters."));
+      return;
+    }
+    if (next !== again) {
+      Rewear.toast(tx("تأكيد الكلمة غير مطابق.", "The confirmation does not match."));
+      return;
+    }
+    try {
+      await Rewear.changePassword(current, next);
+      sessionStorage.setItem("rewear.token", next);
+      $("pass-form").reset();
+      Rewear.toast(tx("تم تغيير كلمة الدخول.", "The password was changed."));
+    } catch (error) {
+      const message = error.message === "unauthorized"
+        ? tx("الكلمة الحالية غير مطابقة.", "The current password does not match.")
+        : error.message === "offline"
+          ? tx("تغيير كلمة الدخول يحتاج إلى السيرفر.", "Changing the password needs the server.")
+          : tx("تعذر تغيير كلمة الدخول.", "The password could not be changed.");
+      Rewear.toast(message);
+    }
+  });
   $("login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const password = $("password").value;
-    if (password !== String(CFG.adminPassword || "")) {
+    let accepted = false;
+    try {
+      accepted = await Rewear.checkPassword(password);
+    } catch {
+      $("login-error").hidden = false;
+      $("login-error").textContent = tx("تعذر التحقق من كلمة الدخول.", "The password could not be checked.");
+      return;
+    }
+    if (!accepted) {
       $("login-error").hidden = false;
       $("login-error").textContent = tx("كلمة المرور غير مطابقة.", "The password does not match.");
       return;
