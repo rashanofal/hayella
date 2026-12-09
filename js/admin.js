@@ -59,7 +59,7 @@
     box.innerHTML = photos.map((src, index) => `
       <figure class="shot">
         <img src="${Rewear.esc(src)}" alt="">
-        <button type="button" data-cover="${index}">${index === 0 ? tx("الغلاف", "Cover") : tx("خليها الغلاف", "Make cover")}</button>
+        <button type="button" data-cover="${index}">${index === 0 ? tx("الغلاف", "Cover") : tx("اجعلها الغلاف", "Make cover")}</button>
         <button type="button" data-drop="${index}">${tx("حذف", "Delete")}</button>
       </figure>`).join("");
   }
@@ -157,12 +157,12 @@
           <div class="admin-line">
             <label>${tx("السعر", "Price")} <input class="price-input" type="number" min="1" data-price="${Rewear.esc(item.id)}" value="${item.price}"></label>
             <button class="btn light" type="button" data-edit="${Rewear.esc(item.id)}">${tx("تعديل", "Edit")}</button>
-            <button class="btn light" type="button" data-sold="${Rewear.esc(item.id)}">${item.status === "sold" ? tx("رجّعها", "Mark available") : tx("اتباعت", "Sold")}</button>
+            <button class="btn light" type="button" data-sold="${Rewear.esc(item.id)}">${item.status === "sold" ? tx("إتاحة", "Mark available") : tx("مباعة", "Sold")}</button>
             <button class="btn light" type="button" data-hide="${Rewear.esc(item.id)}">${item.status === "hidden" ? tx("أظهر", "Show") : tx("أخفِ", "Hide")}</button>
             <button class="btn light danger" type="button" data-delete="${Rewear.esc(item.id)}">${tx("حذف", "Delete")}</button>
           </div>
         </div>
-      </article>`).join("") || `<p class='empty'>${tx("مفيش قطع.", "No pieces.")}</p>`;
+      </article>`).join("") || `<p class='empty'>${tx("لا توجد قطع.", "No pieces.")}</p>`;
   }
 
   function statusLabel(status) {
@@ -193,7 +193,7 @@
       const photos = Array.isArray(item.images) ? item.images : [];
       const shots = photos.length
         ? `<div class="shots">${photos.map((src) => `<button type="button" class="shot receipt-open"><img src="${Rewear.esc(src)}" alt="${tx("صورة القطعة", "Piece photo")}"></button>`).join("")}</div>`
-        : `<p class='notice'>${tx("مفيش صور مع الطلب.", "No photos with this request.")}</p>`;
+        : `<p class='notice'>${tx("لا توجد صور مع الطلب.", "No photos with this request.")}</p>`;
       return `
       <article class="admin-item">
         <div></div>
@@ -210,7 +210,7 @@
           </div>
         </div>
       </article>`;
-    }).join("") || `<p class='empty'>${tx("مفيش طلبات بيع.", "No sell requests.")}</p>`;
+    }).join("") || `<p class='empty'>${tx("لا توجد طلبات بيع.", "No sell requests.")}</p>`;
     requests = items;
     showStudioAlert();
   }
@@ -299,7 +299,7 @@
 
   function downloadCustomers() {
     if (!orders.length) {
-      Rewear.toast(tx("مفيش بيانات عملاء لسه", "No customer data yet"));
+      Rewear.toast(tx("لا توجد بيانات عملاء بعد", "No customer data yet"));
       return;
     }
     const header = en()
@@ -316,7 +316,7 @@
       item.total || 0,
       String(item.createdAt || "").slice(0, 10),
       item.deliveryDate || "",
-      orderSent(item) ? tx("الرسالة اتبعتت", "Message sent") : tx("لسه الرسالة ماتبعتهوش", "Message not sent yet")
+      orderSent(item) ? tx("تم إرسال الرسالة", "Message sent") : tx("لم تُرسل الرسالة بعد", "Message not sent yet")
     ]);
     const body = [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
     const blob = new Blob([`\uFEFF${body}`], { type: "text/csv;charset=utf-8" });
@@ -337,7 +337,7 @@
             <h3>${Rewear.esc(item.customerName)}</h3>
             <p class="meta">${tx("موبايل العميل", "Customer mobile")}: ${phoneLink(item)} · ${Rewear.esc(en() && item.cityLabel ? item.cityLabel : Rewear.cityOf(item.city))}</p>
           </div>
-          <span class="order-flag${orderSent(item) ? " is-sent" : ""}">${orderSent(item) ? tx("الرسالة اتبعتت", "Message sent") : tx("لسه الرسالة ماتبعتهوش", "Message not sent yet")}</span>
+          <span class="order-flag${orderSent(item) ? " is-sent" : ""}">${orderSent(item) ? tx("تم إرسال الرسالة", "Message sent") : tx("لم تُرسل الرسالة بعد", "Message not sent yet")}</span>
         </header>
         <dl class="order-money">
           <div><dt>${tx("سعر القطع", "Pieces")}</dt><dd>${Rewear.money(item.subtotal || item.total)}</dd></div>
@@ -345,12 +345,12 @@
           <div><dt>${tx("الإجمالي", "Total")}</dt><dd>${Rewear.money(item.total)}</dd></div>
         </dl>
         <p>${(item.items || []).map((piece) => Rewear.esc(piece.name)).join(" · ")}</p>
-        ${item.receipt ? `<button type="button" class="receipt-open"><img class="receipt" src="${Rewear.esc(item.receipt)}" alt="${tx("إيصال الدفع", "Payment receipt")}"><span>${tx("افتح الإيصال", "Open the receipt")}</span></button>` : `<p class='notice'>${tx("مفيش إيصال.", "No receipt.")}</p>`}
+        ${item.receipt ? `<button type="button" class="receipt-open"><img class="receipt" src="${Rewear.esc(item.receipt)}" alt="${tx("إيصال الدفع", "Payment receipt")}"><span>${tx("افتح الإيصال", "Open the receipt")}</span></button>` : `<p class='notice'>${tx("لا يوجد إيصال.", "No receipt.")}</p>`}
         <div class="admin-line">
           <label>${tx("موعد التسليم", "Delivery date")} <input type="date" data-date value="${Rewear.esc(item.deliveryDate || "")}"></label>
           <button class="btn light" type="button" data-act="copy" data-id="${Rewear.esc(item.id)}">${tx("نسخ الرسالة", "Copy message")}</button>
           <button class="btn" type="button" data-act="wa" data-id="${Rewear.esc(item.id)}">${tx("واتساب", "WhatsApp")}</button>
-          <button class="btn light" type="button" data-act="${orderSent(item) ? "unsent" : "sent"}" data-id="${Rewear.esc(item.id)}">${orderSent(item) ? tx("رجّع الحالة", "Mark unsent") : tx("اتعلمت إنها اتبعتت", "Mark as sent")}</button>
+          <button class="btn light" type="button" data-act="${orderSent(item) ? "unsent" : "sent"}" data-id="${Rewear.esc(item.id)}">${orderSent(item) ? tx("إلغاء التأكيد", "Mark unsent") : tx("تأكيد الإرسال", "Mark as sent")}</button>
           <button class="btn light danger" type="button" data-act="delete" data-id="${Rewear.esc(item.id)}">${tx("حذف الطلب", "Delete order")}</button>
         </div>
         <pre class="confirm-text" hidden></pre>
@@ -358,34 +358,84 @@
     $("tab-orders").innerHTML = `
       <div class="admin-line orders-tools">
         <button class="btn light" type="button" data-act="customers">${tx("تنزيل بيانات العملاء", "Download customer data")}</button>
-        <p class="hint">${tx("ملف فيه الاسم والموبايل والعنوان والقطع. الإيصال يفضل على الطلب ومش بيتنزل مع الملف.", "A file with the name, mobile, address, and pieces. The receipt stays on the order and is not in the file.")}</p>
+        <p class="hint">${tx("ملف يضم الاسم ورقم الموبايل والعنوان والقطع. يبقى الإيصال مع الطلب ولا يُدرج في الملف.", "A file with the name, mobile, address, and pieces. The receipt stays on the order and is not in the file.")}</p>
       </div>
-      ${cards || `<p class='empty'>${tx("مفيش طلبات شراء.", "No orders.")}</p>`}`;
+      ${cards || `<p class='empty'>${tx("لا توجد طلبات شراء.", "No orders.")}</p>`}`;
+    showStudioAlert();
+  }
+
+  const noteGoneKey = "hayella.notify.gone";
+  const noteSeenKey = "hayella.notify.seen";
+
+  function noteSet(key) {
+    try {
+      const list = JSON.parse(localStorage.getItem(key) || "[]");
+      return new Set(Array.isArray(list) ? list : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveNoteSet(key, set) {
+    localStorage.setItem(key, JSON.stringify([...set].slice(-200)));
+  }
+
+  function noteId(kind, id) {
+    return `${kind}:${id}`;
+  }
+
+  function currentNotes() {
+    const gone = noteSet(noteGoneKey);
+    return [
+      ...orders.filter((item) => !orderSent(item) && !gone.has(noteId("order", item.id))).map((item) => ({
+        id: noteId("order", item.id),
+        tab: "orders",
+        text: `${tx("طلب شراء", "Order")}: ${item.customerName} · ${item.phone}`
+      })),
+      ...requests.filter((item) => (!item.status || item.status === "pending") && !gone.has(noteId("request", item.id))).map((item) => ({
+        id: noteId("request", item.id),
+        tab: "requests",
+        text: `${tx("طلب بيع", "Sell request")}: ${item.name} · ${item.phone}`
+      }))
+    ];
+  }
+
+  function markNotesSeen(items) {
+    if (!items.length) return;
+    const seen = noteSet(noteSeenKey);
+    items.forEach((item) => seen.add(item.id));
+    saveNoteSet(noteSeenKey, seen);
+  }
+
+  function dismissNotes(ids) {
+    const gone = noteSet(noteGoneKey);
+    ids.forEach((id) => gone.add(id));
+    saveNoteSet(noteGoneKey, gone);
     showStudioAlert();
   }
 
   function showStudioAlert() {
-    const freshOrders = orders.filter((item) => !orderSent(item));
-    const freshRequests = requests.filter((item) => !item.status || item.status === "pending");
-    const total = freshOrders.length + freshRequests.length;
+    const items = currentNotes();
+    const seen = noteSet(noteSeenKey);
+    const unread = items.filter((item) => !seen.has(item.id)).length;
     const count = $("notify-count");
     const box = $("notify-panel");
     const button = $("notify-btn");
     if (button) button.setAttribute("aria-label", tx("الإشعارات", "Notifications"));
     if (count) {
-      count.hidden = total === 0;
-      count.textContent = total > 9 ? "9+" : String(total);
+      count.hidden = unread === 0;
+      count.textContent = unread > 9 ? "9+" : String(unread);
     }
     const baseTitle = en() ? "Studio — HAYELLA" : "لوحة التحكم — HAYELLA";
-    document.title = total ? `(${total}) ${baseTitle}` : baseTitle;
+    document.title = unread ? `(${unread}) ${baseTitle}` : baseTitle;
     if (!box) return;
-    const items = [
-      ...freshOrders.slice(0, 6).map((item) => ({ tab: "orders", text: `${tx("طلب شراء", "Order")}: ${item.customerName} · ${item.phone}` })),
-      ...freshRequests.slice(0, 6).map((item) => ({ tab: "requests", text: `${tx("طلب بيع", "Sell request")}: ${item.name} · ${item.phone}` }))
-    ];
     box.innerHTML = items.length
-      ? items.map((item) => `<button type="button" class="note-item" data-open-tab="${item.tab}">${Rewear.esc(item.text)}</button>`).join("")
-      : `<p class="hint">${tx("مفيش إشعارات جديدة", "No new notifications")}</p>`;
+      ? `${items.slice(0, 12).map((item) => `<div class="note-row">
+          <button type="button" class="note-item" data-open-tab="${item.tab}">${Rewear.esc(item.text)}</button>
+          <button type="button" class="note-x" data-dismiss="${Rewear.esc(item.id)}">${tx("حذف", "Delete")}</button>
+        </div>`).join("")}
+        <button type="button" class="note-clear" data-dismiss-all>${tx("حذف الإشعارات", "Delete notifications")}</button>`
+      : `<p class="hint">${tx("لا توجد إشعارات", "No notifications")}</p>`;
   }
 
   function fillCategorySelect(preferred) {
@@ -437,13 +487,13 @@
     const list = Rewear.all();
     $("stats").innerHTML = `
       <div class="stat"><b>${list.filter((item) => item.status === "available").length}</b><span>${tx("متاحة", "Available")}</span></div>
-      <div class="stat"><b>${list.filter((item) => item.status === "sold").length}</b><span>${tx("اتباعت", "Sold")}</span></div>
+      <div class="stat"><b>${list.filter((item) => item.status === "sold").length}</b><span>${tx("مباعة", "Sold")}</span></div>
       <div class="stat"><b>${list.filter((item) => item.featured).length}</b><span>${tx("مختارات", "Edit")}</span></div>
       <div class="stat"><b>${tx(Rewear.mode() === "server" ? "على الجهاز" : "على المتصفح", Rewear.mode() === "server" ? "On this computer" : "On this browser")}</b><span>${tx("الحفظ", "Saving")}</span></div>`;
     const note = $("mode-note");
     note.textContent = Rewear.mode() === "server"
-      ? tx("التعديلات بتتحفظ في ملف المتجر على الجهاز.", "Edits are saved in the shop file on this computer.")
-      : tx("الحفظ مش متصل بالملفات دلوقتي.", "Saving is not connected to the files right now.");
+      ? tx("تُحفظ التعديلات في ملف المتجر على الجهاز.", "Edits are saved in the shop file on this computer.")
+      : tx("الحفظ غير متصل بالملفات حالياً.", "Saving is not connected to the files right now.");
     const payInput = $("pay-number");
     if (payInput && document.activeElement !== payInput) payInput.value = Rewear.payNumber();
     const waInput = $("wa-number");
@@ -452,10 +502,10 @@
     paintCategories();
     fillCategorySelect();
     $("whatsapp-note").hidden = Rewear.hasWhatsapp();
-    if (!Rewear.hasWhatsapp()) $("whatsapp-note").textContent = tx("رقم الواتساب لسه فاضي في الإعدادات، فالعملاء مش هيقدروا يفتحوا الشات.", "The WhatsApp number in Settings is still empty, so customers cannot open a chat.");
+    if (!Rewear.hasWhatsapp()) $("whatsapp-note").textContent = tx("رقم واتساب غير مضاف في الإعدادات، لذلك لا يمكن للعملاء فتح المحادثة.", "The WhatsApp number in Settings is still empty, so customers cannot open a chat.");
     await paintProducts();
-    try { await paintRequests(); } catch { $("tab-requests").innerHTML = `<p class='notice'>${tx("طلبات البيع محتاجة السيرفر.", "Sell requests need the server.")}</p>`; }
-    try { await paintOrders(); } catch { $("tab-orders").innerHTML = `<p class='notice'>${tx("طلبات الشراء محتاجة السيرفر.", "Orders need the server.")}</p>`; }
+    try { await paintRequests(); } catch { $("tab-requests").innerHTML = `<p class='notice'>${tx("طلبات البيع تحتاج إلى الاتصال بالخادم.", "Sell requests need the server.")}</p>`; }
+    try { await paintOrders(); } catch { $("tab-orders").innerHTML = `<p class='notice'>${tx("طلبات الشراء تحتاج إلى الاتصال بالخادم.", "Orders need the server.")}</p>`; }
   }
 
   async function saveCurrent(next, resetForm) {
@@ -465,7 +515,7 @@
     else list.unshift(next);
     await persist(list);
     if (resetForm) fillForm(null);
-    Rewear.toast(tx("اتحفظت", "Saved"));
+    Rewear.toast(tx("تم الحفظ", "Saved"));
   }
 
   $("show-password").addEventListener("click", () => {
@@ -490,7 +540,7 @@
     const password = $("password").value;
     if (password !== String(CFG.adminPassword || "")) {
       $("login-error").hidden = false;
-      $("login-error").textContent = tx("كلمة المرور مش مطابقة.", "The password does not match.");
+      $("login-error").textContent = tx("كلمة المرور غير مطابقة.", "The password does not match.");
       return;
     }
     sessionStorage.setItem("rewear.admin", "ok");
@@ -511,7 +561,7 @@
     try {
       await saveCurrent(productFromForm(), true);
     } catch (error) {
-      Rewear.toast(error.message === "unauthorized" ? tx("الدخول خلص، ادخل تاني", "Sign in again") : tx("الحفظ ما تمش", "It did not save"));
+      Rewear.toast(error.message === "unauthorized" ? tx("انتهت الجلسة. سجّلي الدخول مرة أخرى", "Sign in again") : tx("تعذر الحفظ", "It did not save"));
     }
   });
 
@@ -523,7 +573,7 @@
       try {
         photos.push(await Rewear.fileToDataUrl(file));
       } catch {
-        Rewear.toast(tx("صورة ما تحملتش", "A photo did not load"));
+        Rewear.toast(tx("تعذر تحميل الصورة", "A photo did not load"));
       }
     }
     event.target.value = "";
@@ -556,11 +606,11 @@
     const row = button.closest(".cat-row");
     const id = row.getAttribute("data-id");
     if ($("cat-fields").children.length < 2) {
-      Rewear.toast(tx("سيب قسم واحد على الأقل", "Keep at least one category"));
+      Rewear.toast(tx("أبقِ قسماً واحداً على الأقل", "Keep at least one category"));
       return;
     }
     if (Rewear.all().some((item) => item.category === id)) {
-      Rewear.toast(tx("في قطع على القسم ده. غيّر قسمها أو ألغي ظهوره", "Pieces still use this category. Move them, or hide it"));
+      Rewear.toast(tx("توجد قطع في هذا القسم. غيّري قسمها أو أخفي القسم", "Pieces still use this category. Move them, or hide it"));
       return;
     }
     row.remove();
@@ -576,9 +626,9 @@
       await Rewear.saveCategories(list);
       paintCategories();
       fillCategorySelect();
-      Rewear.toast(tx("الأقسام اتحفظت", "Categories saved"));
+      Rewear.toast(tx("تم حفظ الأقسام", "Categories saved"));
     } catch (error) {
-      Rewear.toast(error.message === "unauthorized" ? tx("الدخول خلص، ادخل تاني", "Sign in again") : tx("الحفظ ما تمش", "It did not save"));
+      Rewear.toast(error.message === "unauthorized" ? tx("انتهت الجلسة. سجّلي الدخول مرة أخرى", "Sign in again") : tx("تعذر الحفظ", "It did not save"));
     }
   });
   $("ship-form").addEventListener("submit", async (event) => {
@@ -589,9 +639,9 @@
     });
     try {
       await Rewear.saveShipping(table);
-      Rewear.toast(tx("أسعار الشحن اتحفظت", "Shipping prices saved"));
+      Rewear.toast(tx("تم حفظ أسعار الشحن", "Shipping prices saved"));
     } catch {
-      Rewear.toast(tx("الحفظ ما تمش", "It did not save"));
+      Rewear.toast(tx("تعذر الحفظ", "It did not save"));
     }
   });
   function openReceipt(src) {
@@ -636,20 +686,20 @@
       try {
         await Rewear.setOrderStatus(order.id, act === "sent" ? "sent" : "new");
         await paintOrders();
-        Rewear.toast(act === "sent" ? tx("اتسجل إن الرسالة اتبعتت", "Marked as sent") : tx("الحالة رجعت: لسه", "Marked as not sent"));
+        Rewear.toast(act === "sent" ? tx("تم تسجيل إرسال الرسالة", "Marked as sent") : tx("أُلغي تأكيد الإرسال", "Marked as not sent"));
       } catch {
-        Rewear.toast(tx("الحالة ما تحفظتش", "The status did not save"));
+        Rewear.toast(tx("تعذر حفظ الحالة", "The status did not save"));
       }
       return;
     }
     if (act === "delete") {
-      if (!order || !window.confirm(tx("تحذف طلب الشراء ده؟ الإيصال هيتشال معاه.", "Delete this order? The receipt goes with it."))) return;
+      if (!order || !window.confirm(tx("حذف طلب الشراء؟ سيُحذف الإيصال معه.", "Delete this order? The receipt goes with it."))) return;
       try {
         await Rewear.deleteOrder(order.id);
         await paintOrders();
-        Rewear.toast(tx("الطلب اتحذف", "Order deleted"));
+        Rewear.toast(tx("تم حذف الطلب", "Order deleted"));
       } catch {
-        Rewear.toast(tx("الحذف ما تمش", "It did not delete"));
+        Rewear.toast(tx("تعذر الحذف", "It did not delete"));
       }
       return;
     }
@@ -673,7 +723,7 @@
     if (act === "wa") {
       const link = customerWa(order.phone, text);
       if (!link) {
-        Rewear.toast(tx("رقم الموبايل مش صالح لواتساب", "This mobile cannot open WhatsApp"));
+        Rewear.toast(tx("رقم الموبايل غير صالح لواتساب", "This mobile cannot open WhatsApp"));
         return;
       }
       window.open(link, "_blank", "noopener");
@@ -684,9 +734,9 @@
     }
     try {
       await navigator.clipboard.writeText(text);
-      Rewear.toast(act === "wa" ? tx("الرسالة اتفتحت واتسجل إنها اتبعتت", "WhatsApp opened, and the message is marked sent") : tx("الرسالة اتنسخت", "Message copied"));
+      Rewear.toast(act === "wa" ? tx("فُتحت رسالة واتساب وسُجّل إرسالها", "WhatsApp opened, and the message is marked sent") : tx("تم نسخ الرسالة", "Message copied"));
     } catch {
-      Rewear.toast(act === "wa" ? tx("واتساب اتفتح. انسخ الرسالة من المربع لو محتاج", "WhatsApp opened. Copy the message from the box if you need it") : tx("انسخ الرسالة من المربع", "Copy the message from the box"));
+      Rewear.toast(act === "wa" ? tx("فُتح واتساب. انسخي الرسالة من المربع عند الحاجة", "WhatsApp opened. Copy the message from the box if you need it") : tx("انسخي الرسالة من المربع", "Copy the message from the box"));
     }
   });
   $("wa-form").addEventListener("submit", async (event) => {
@@ -695,9 +745,9 @@
       const saved = await Rewear.saveWhatsapp($("wa-number").value);
       $("wa-number").value = saved;
       $("whatsapp-note").hidden = true;
-      Rewear.toast(tx("رقم الواتساب اتحفظ", "WhatsApp number saved"));
+      Rewear.toast(tx("تم حفظ رقم واتساب", "WhatsApp number saved"));
     } catch (error) {
-      Rewear.toast(error.message === "bad" ? tx("اكتب رقم موبايل مصري من 11 رقم", "Write an 11-digit Egyptian mobile") : error.message === "unauthorized" ? tx("الدخول خلص، ادخل تاني", "Sign in again") : tx("الحفظ ما تمش", "It did not save"));
+      Rewear.toast(error.message === "bad" ? tx("اكتب رقم موبايل مصري من 11 رقم", "Write an 11-digit Egyptian mobile") : error.message === "unauthorized" ? tx("انتهت الجلسة. سجّلي الدخول مرة أخرى", "Sign in again") : tx("تعذر الحفظ", "It did not save"));
     }
   });
   $("pay-form").addEventListener("submit", async (event) => {
@@ -705,9 +755,9 @@
     try {
       const saved = await Rewear.savePayNumber($("pay-number").value);
       $("pay-number").value = saved;
-      Rewear.toast(tx("رقم التحويل اتحفظ", "Transfer number saved"));
+      Rewear.toast(tx("تم حفظ رقم التحويل", "Transfer number saved"));
     } catch (error) {
-      Rewear.toast(error.message === "bad" ? tx("اكتب رقم موبايل مصري من 11 رقم", "Write an 11-digit Egyptian mobile") : tx("الحفظ ما تمش", "It did not save"));
+      Rewear.toast(error.message === "bad" ? tx("اكتب رقم موبايل مصري من 11 رقم", "Write an 11-digit Egyptian mobile") : tx("تعذر الحفظ", "It did not save"));
     }
   });
   $("product-list").addEventListener("click", async (event) => {
@@ -718,12 +768,12 @@
     const id = (edit || sold || hide || remove || {}).getAttribute?.((edit && "data-edit") || (sold && "data-sold") || (hide && "data-hide") || "data-delete");
     if (!id) return;
     if (remove) {
-      if (!window.confirm(tx("تحذف القطعة دي من المتجر؟", "Delete this piece from the shop?"))) return;
+      if (!window.confirm(tx("حذف هذه القطعة من المتجر؟", "Delete this piece from the shop?"))) return;
       try {
         await persist(Rewear.all().filter((item) => item.id !== id));
-        Rewear.toast(tx("اتحذفت", "Deleted"));
+        Rewear.toast(tx("تم الحذف", "Deleted"));
       } catch {
-        Rewear.toast(tx("الحذف ما تمش", "It did not delete"));
+        Rewear.toast(tx("تعذر الحذف", "It did not delete"));
       }
       return;
     }
@@ -736,7 +786,7 @@
     const next = { ...product, measures: { ...product.measures }, images: (product.images || []).slice() };
     if (sold) next.status = product.status === "sold" ? "available" : "sold";
     if (hide) next.status = product.status === "hidden" ? "available" : "hidden";
-    try { await saveCurrent(next, false); } catch { Rewear.toast(tx("الحفظ ما تمش", "It did not save")); }
+    try { await saveCurrent(next, false); } catch { Rewear.toast(tx("تعذر الحفظ", "It did not save")); }
   });
   $("product-list").addEventListener("change", async (event) => {
     const input = event.target.closest("[data-price]");
@@ -747,7 +797,7 @@
     try {
       await saveCurrent({ ...product, price, measures: { ...product.measures }, images: (product.images || []).slice() }, false);
     } catch {
-      Rewear.toast(tx("السعر ما تحفظش", "The price did not save"));
+      Rewear.toast(tx("تعذر حفظ السعر", "The price did not save"));
     }
   });
   $("product-search").addEventListener("input", () => { paintProducts(); });
@@ -760,6 +810,22 @@
       const open = panel.hidden;
       panel.hidden = !open;
       bell.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        markNotesSeen(currentNotes());
+        showStudioAlert();
+      }
+      return;
+    }
+    const dismissOne = event.target.closest("#notify-panel [data-dismiss]");
+    if (dismissOne) {
+      event.stopPropagation();
+      dismissNotes([dismissOne.getAttribute("data-dismiss")]);
+      return;
+    }
+    const dismissAll = event.target.closest("#notify-panel [data-dismiss-all]");
+    if (dismissAll) {
+      event.stopPropagation();
+      dismissNotes(currentNotes().map((item) => item.id));
       return;
     }
     const note = event.target.closest("#notify-panel [data-open-tab]");
@@ -790,13 +856,13 @@
     const remove = event.target.closest("[data-del-req]");
     if (remove) {
       const id = remove.getAttribute("data-del-req");
-      if (!window.confirm(tx("تحذف طلب البيع ده؟", "Delete this sell request?"))) return;
+      if (!window.confirm(tx("حذف طلب البيع؟", "Delete this sell request?"))) return;
       try {
         await Rewear.deleteRequest(id);
         await paintRequests();
-        Rewear.toast(tx("الطلب اتحذف", "Request deleted"));
+        Rewear.toast(tx("تم حذف الطلب", "Request deleted"));
       } catch {
-        Rewear.toast(tx("الحذف ما تمش", "It did not delete"));
+        Rewear.toast(tx("تعذر الحذف", "It did not delete"));
       }
       return;
     }
@@ -806,7 +872,7 @@
       await Rewear.setRequestStatus(button.getAttribute("data-req"), button.getAttribute("data-status"));
       await paintRequests();
     } catch {
-      Rewear.toast(tx("التحديث محتاج السيرفر", "This update needs the server"));
+      Rewear.toast(tx("هذا التحديث يحتاج إلى الخادم", "This update needs the server"));
     }
   });
   $("logout-btn").addEventListener("click", () => {
@@ -829,15 +895,15 @@
       const data = JSON.parse(await file.text());
       const products = Array.isArray(data.products) ? data.products : data;
       await persist(products);
-      Rewear.toast(tx("الملف اتستورد", "File imported"));
+      Rewear.toast(tx("تم استيراد الملف", "File imported"));
     } catch {
-      Rewear.toast(tx("الملف مش صالح", "This file is not valid"));
+      Rewear.toast(tx("الملف غير صالح", "This file is not valid"));
     }
     event.target.value = "";
   });
   $("reset-btn").addEventListener("click", async () => {
-    if (!confirm(tx("ترجع العينات وتمسح تعديلات القطع؟", "Restore the samples and clear piece edits?"))) return;
-    try { await persist(Rewear.seed()); } catch { Rewear.toast(tx("الاستعادة ما تمتش", "Restore did not finish")); }
+    if (!confirm(tx("استعادة العينات ومسح تعديلات القطع؟", "Restore the samples and clear piece edits?"))) return;
+    try { await persist(Rewear.seed()); } catch { Rewear.toast(tx("تعذرت الاستعادة", "Restore did not finish")); }
   });
 
   applyChrome();

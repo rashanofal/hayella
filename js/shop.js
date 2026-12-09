@@ -175,7 +175,7 @@
     document.getElementById("count").textContent = items.length ? (en ? `${items.length} pieces` : `${items.length} قطعة`) : "";
     document.getElementById("grid").innerHTML = items.length
       ? items.map(Rewear.cardHTML).join("")
-      : `<p class="empty">${en ? "Nothing matches. Try another edit or clear a filter." : "مفيش قطع بالمواصفات دي. جرب قسم تاني أو شيل الفلتر."}</p>`;
+      : `<p class="empty">${en ? "Nothing matches. Try another edit or clear a filter." : "لا توجد قطع بهذه المواصفات. جرّبي قسماً آخر أو أزيلي التصفية."}</p>`;
   }
 
   function boot() {

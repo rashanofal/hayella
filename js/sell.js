@@ -56,7 +56,7 @@
     box.innerHTML = photos.map((src, index) => `
       <div class="shot">
         <img src="${Rewear.esc(src)}" alt="">
-        <button type="button" data-drop="${index}">${tr("remove", "شيل")}</button>
+        <button type="button" data-drop="${index}">${tr("remove", "إزالة")}</button>
       </div>`).join("");
   }
 
