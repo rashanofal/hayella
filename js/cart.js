@@ -161,12 +161,13 @@
   async function onSubmit(event) {
     event.preventDefault();
     const error = document.getElementById("cart-error");
-    const notice = Rewear.hasWhatsapp() ? window.open("", "_blank") : null;
+    const button = event.currentTarget.querySelector("button[type=submit]");
     const stop = (text) => {
-      if (notice && !notice.closed) notice.close();
+      if (button) button.disabled = false;
       error.hidden = false;
       error.textContent = text;
     };
+    if (button) button.disabled = true;
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
     const phone = String(data.get("phone") || "").trim();
@@ -224,13 +225,11 @@
     };
     try {
       await Rewear.addOrder(order);
-    } catch {
-      stop(tr("receiptNeed"));
+    } catch (err) {
+      stop(err && err.message === "full" ? tr("orderFull") : tr("orderFail"));
       return;
     }
     const link = Rewear.waLink(message(order));
-    if (notice && link) notice.location.href = link;
-    else if (notice && !notice.closed) notice.close();
     Rewear.clearCart();
     document.getElementById("cart-app").querySelector(".cart-layout")?.remove();
     const readyId = document.getElementById("order-ready-id");

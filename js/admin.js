@@ -359,39 +359,24 @@
     const freshOrders = orders.filter((item) => !orderSent(item));
     const freshRequests = requests.filter((item) => !item.status || item.status === "pending");
     const total = freshOrders.length + freshRequests.length;
-    const orderBadge = $("orders-badge");
-    const requestBadge = $("requests-badge");
-    if (orderBadge) {
-      orderBadge.hidden = freshOrders.length === 0;
-      orderBadge.textContent = String(freshOrders.length);
-    }
-    if (requestBadge) {
-      requestBadge.hidden = freshRequests.length === 0;
-      requestBadge.textContent = String(freshRequests.length);
+    const count = $("notify-count");
+    const box = $("notify-panel");
+    const button = $("notify-btn");
+    if (button) button.setAttribute("aria-label", tx("الإشعارات", "Notifications"));
+    if (count) {
+      count.hidden = total === 0;
+      count.textContent = total > 9 ? "9+" : String(total);
     }
     const baseTitle = en() ? "Studio — HAYELLA" : "لوحة التحكم — HAYELLA";
     document.title = total ? `(${total}) ${baseTitle}` : baseTitle;
-    const box = $("studio-alert");
     if (!box) return;
-    if (!total) {
-      box.hidden = true;
-      box.innerHTML = "";
-      return;
-    }
-    const lines = [
-      ...freshOrders.slice(0, 4).map((item) => `<li>${tx("طلب شراء", "Order")}: ${Rewear.esc(item.customerName)} · ${Rewear.esc(item.phone)}</li>`),
-      ...freshRequests.slice(0, 4).map((item) => `<li>${tx("طلب بيع", "Sell request")}: ${Rewear.esc(item.name)} · ${Rewear.esc(item.phone)}</li>`)
-    ].join("");
-    const more = total > 4 ? `<p class="hint">${tx("في طلبات تانية تحت.", "More are listed below.")}</p>` : "";
-    box.hidden = false;
-    box.innerHTML = `
-      <strong>${tx("فيه عمليات جديدة على الموقع", "New activity on the site")}</strong>
-      <ul>${lines}</ul>
-      ${more}
-      <div class="form-actions">
-        ${freshOrders.length ? `<button class="btn" type="button" data-open-tab="orders">${tx("شوفي طلبات الشراء", "Open orders")}</button>` : ""}
-        ${freshRequests.length ? `<button class="btn light" type="button" data-open-tab="requests">${tx("شوفي طلبات البيع", "Open sell requests")}</button>` : ""}
-      </div>`;
+    const items = [
+      ...freshOrders.slice(0, 6).map((item) => ({ tab: "orders", text: `${tx("طلب شراء", "Order")}: ${item.customerName} · ${item.phone}` })),
+      ...freshRequests.slice(0, 6).map((item) => ({ tab: "requests", text: `${tx("طلب بيع", "Sell request")}: ${item.name} · ${item.phone}` }))
+    ];
+    box.innerHTML = items.length
+      ? items.map((item) => `<button type="button" class="note-item" data-open-tab="${item.tab}">${Rewear.esc(item.text)}</button>`).join("")
+      : `<p class="hint">${tx("مفيش إشعارات جديدة", "No new notifications")}</p>`;
   }
 
   function fillCategorySelect(preferred) {
@@ -757,12 +742,28 @@
     }
   });
   $("product-search").addEventListener("input", () => { paintProducts(); });
-  $("studio-alert").addEventListener("click", (event) => {
+  $("notify-btn").addEventListener("click", (event) => {
+    event.stopPropagation();
+    const panel = $("notify-panel");
+    const open = panel.hidden;
+    panel.hidden = !open;
+    $("notify-btn").setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  $("notify-panel").addEventListener("click", (event) => {
     const button = event.target.closest("[data-open-tab]");
     if (!button) return;
     const name = button.getAttribute("data-open-tab");
     const tab = document.querySelector(`.tabs [data-tab="${name}"]`);
     if (tab) tab.click();
+    $("notify-panel").hidden = true;
+    $("notify-btn").setAttribute("aria-expanded", "false");
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".notify")) return;
+    const panel = $("notify-panel");
+    if (!panel) return;
+    panel.hidden = true;
+    $("notify-btn").setAttribute("aria-expanded", "false");
   });
   document.querySelector(".tabs").addEventListener("click", (event) => {
     const button = event.target.closest("[data-tab]");

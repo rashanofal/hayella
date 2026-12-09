@@ -344,13 +344,16 @@ html[lang="en"] .story-line { display: none; }
 .checkout, .panel, .success-box { background: var(--paper); border: 1px solid var(--line); padding: 1.1rem; }
 .success-box pre { white-space: pre-wrap; font-family: inherit; background: var(--ivory); padding: .9rem; }
 .notice { background: var(--sand); padding: .8rem 1rem; margin: 0 0 1rem; }
-.studio-alert { background: #f3e4e1; border: 1px solid #8a3b2c; padding: 1rem 1.1rem; margin: 0 0 1rem; display: grid; gap: .55rem; }
-.studio-alert[hidden] { display: none; }
-.studio-alert strong { font-size: 1.2rem; }
-.studio-alert ul { margin: 0; padding-inline-start: 1.15rem; }
-.studio-alert li { margin: .15rem 0; }
-.tab-badge { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.45rem; padding: 0 .4rem; border-radius: 999px; background: #8a3b2c; color: #fff; font-size: .8rem; align-self: center; }
-.tab-badge[hidden] { display: none; }
+.studio-bar { display: flex; align-items: center; gap: .7rem; margin-top: .2rem; }
+.notify { position: relative; }
+.notify-btn { width: 2.7rem; height: 2.7rem; border: 1px solid var(--line); background: var(--paper); border-radius: 999px; display: grid; place-items: center; position: relative; cursor: pointer; color: var(--deep); padding: 0; }
+.notify-count { position: absolute; top: -.28rem; inset-inline-end: -.28rem; min-width: 1.15rem; height: 1.15rem; padding: 0 .28rem; border-radius: 999px; background: #8a3b2c; color: #fff; font-size: .72rem; line-height: 1.15rem; text-align: center; }
+.notify-count[hidden] { display: none; }
+.notify-panel { position: absolute; top: calc(100% + .4rem); inset-inline-start: 0; width: min(20rem, 78vw); background: var(--paper); border: 1px solid var(--line); z-index: 30; padding: .35rem 0; box-shadow: 0 10px 28px rgba(44, 33, 27, .12); }
+.notify-panel[hidden] { display: none; }
+.notify-panel .note-item, .notify-panel .hint { display: block; width: 100%; text-align: start; background: none; border: 0; padding: .75rem 1rem; cursor: pointer; color: var(--deep); }
+.notify-panel .hint { cursor: default; margin: 0; }
+.notify-panel .note-item + .note-item { border-top: 1px solid var(--line); }
 .form-error { color: #8a3b2c; margin: 0 0 .8rem; }
 .form-grid { display: grid; gap: .9rem; }
 .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }

@@ -424,7 +424,11 @@
     }
     const list = JSON.parse(localStorage.getItem("rewear.orders") || "[]");
     list.unshift(item);
-    localStorage.setItem("rewear.orders", JSON.stringify(list));
+    try {
+      localStorage.setItem("rewear.orders", JSON.stringify(list));
+    } catch {
+      throw new Error("full");
+    }
     return item;
   }
 
@@ -483,7 +487,7 @@
       const image = new Image();
       const url = URL.createObjectURL(file);
       image.onload = () => {
-        const scale = Math.min(1, 1200 / image.width);
+        const scale = Math.min(1, 800 / image.width);
         const canvas = document.createElement("canvas");
         canvas.width = Math.max(1, Math.round(image.width * scale));
         canvas.height = Math.max(1, Math.round(image.height * scale));
@@ -492,7 +496,7 @@
         context.fillRect(0, 0, canvas.width, canvas.height);
         context.drawImage(image, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL("image/jpeg", 0.72));
+        resolve(canvas.toDataURL("image/jpeg", 0.6));
       };
       image.onerror = () => {
         URL.revokeObjectURL(url);
