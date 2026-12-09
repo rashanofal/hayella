@@ -344,6 +344,13 @@ html[lang="en"] .story-line { display: none; }
 .checkout, .panel, .success-box { background: var(--paper); border: 1px solid var(--line); padding: 1.1rem; }
 .success-box pre { white-space: pre-wrap; font-family: inherit; background: var(--ivory); padding: .9rem; }
 .notice { background: var(--sand); padding: .8rem 1rem; margin: 0 0 1rem; }
+.studio-alert { background: #f3e4e1; border: 1px solid #8a3b2c; padding: 1rem 1.1rem; margin: 0 0 1rem; display: grid; gap: .55rem; }
+.studio-alert[hidden] { display: none; }
+.studio-alert strong { font-size: 1.2rem; }
+.studio-alert ul { margin: 0; padding-inline-start: 1.15rem; }
+.studio-alert li { margin: .15rem 0; }
+.tab-badge { display: inline-grid; place-items: center; min-width: 1.45rem; height: 1.45rem; padding: 0 .4rem; border-radius: 999px; background: #8a3b2c; color: #fff; font-size: .8rem; align-self: center; }
+.tab-badge[hidden] { display: none; }
 .form-error { color: #8a3b2c; margin: 0 0 .8rem; }
 .form-grid { display: grid; gap: .9rem; }
 .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }

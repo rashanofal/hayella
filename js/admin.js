@@ -202,9 +202,12 @@
         </div>
       </article>`;
     }).join("") || `<p class='empty'>${tx("مفيش طلبات بيع.", "No sell requests.")}</p>`;
+    requests = items;
+    showStudioAlert();
   }
 
   let orders = [];
+  let requests = [];
 
   function prettyDate(value, lang) {
     const date = new Date(`${value}T12:00:00`);
@@ -349,6 +352,46 @@
         <p class="hint">${tx("ملف فيه الاسم والموبايل والعنوان والقطع. الإيصال يفضل على الطلب ومش بيتنزل مع الملف.", "A file with the name, mobile, address, and pieces. The receipt stays on the order and is not in the file.")}</p>
       </div>
       ${cards || `<p class='empty'>${tx("مفيش طلبات شراء.", "No orders.")}</p>`}`;
+    showStudioAlert();
+  }
+
+  function showStudioAlert() {
+    const freshOrders = orders.filter((item) => !orderSent(item));
+    const freshRequests = requests.filter((item) => !item.status || item.status === "pending");
+    const total = freshOrders.length + freshRequests.length;
+    const orderBadge = $("orders-badge");
+    const requestBadge = $("requests-badge");
+    if (orderBadge) {
+      orderBadge.hidden = freshOrders.length === 0;
+      orderBadge.textContent = String(freshOrders.length);
+    }
+    if (requestBadge) {
+      requestBadge.hidden = freshRequests.length === 0;
+      requestBadge.textContent = String(freshRequests.length);
+    }
+    const baseTitle = en() ? "Studio — HAYELLA" : "لوحة التحكم — HAYELLA";
+    document.title = total ? `(${total}) ${baseTitle}` : baseTitle;
+    const box = $("studio-alert");
+    if (!box) return;
+    if (!total) {
+      box.hidden = true;
+      box.innerHTML = "";
+      return;
+    }
+    const lines = [
+      ...freshOrders.slice(0, 4).map((item) => `<li>${tx("طلب شراء", "Order")}: ${Rewear.esc(item.customerName)} · ${Rewear.esc(item.phone)}</li>`),
+      ...freshRequests.slice(0, 4).map((item) => `<li>${tx("طلب بيع", "Sell request")}: ${Rewear.esc(item.name)} · ${Rewear.esc(item.phone)}</li>`)
+    ].join("");
+    const more = total > 4 ? `<p class="hint">${tx("في طلبات تانية تحت.", "More are listed below.")}</p>` : "";
+    box.hidden = false;
+    box.innerHTML = `
+      <strong>${tx("فيه عمليات جديدة على الموقع", "New activity on the site")}</strong>
+      <ul>${lines}</ul>
+      ${more}
+      <div class="form-actions">
+        ${freshOrders.length ? `<button class="btn" type="button" data-open-tab="orders">${tx("شوفي طلبات الشراء", "Open orders")}</button>` : ""}
+        ${freshRequests.length ? `<button class="btn light" type="button" data-open-tab="requests">${tx("شوفي طلبات البيع", "Open sell requests")}</button>` : ""}
+      </div>`;
   }
 
   function fillCategorySelect(preferred) {
@@ -714,6 +757,13 @@
     }
   });
   $("product-search").addEventListener("input", () => { paintProducts(); });
+  $("studio-alert").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-open-tab]");
+    if (!button) return;
+    const name = button.getAttribute("data-open-tab");
+    const tab = document.querySelector(`.tabs [data-tab="${name}"]`);
+    if (tab) tab.click();
+  });
   document.querySelector(".tabs").addEventListener("click", (event) => {
     const button = event.target.closest("[data-tab]");
     if (!button) return;
